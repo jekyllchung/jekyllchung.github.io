@@ -4,4 +4,4 @@
 
 Exploring the frontiers of technology and the possibilities of life.
 
-A bilingual static personal knowledge magazine for GitHub Pages.
+Bilingual static personal knowledge magazine, published via GitHub Pages. The homepage and each article use shared assets in `assets/`. Each article has both language versions; add links to the homepage archive when publishing new pieces.
