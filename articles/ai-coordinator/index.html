@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="從晶圓廠的九點晨會，談我怎麼管理分散在 GPT 和 Claude 的專案。"><link rel="canonical" href="https://jekyllchung.github.io/articles/ai-coordinator/"><meta property="og:type" content="article"><meta property="og:title" content="當眾多AI Agents開始工作，需要一個Coordinator儀表板來管理"><meta property="og:description" content="從晶圓廠的九點晨會，談我怎麼管理分散在 GPT 和 Claude 的專案。"><meta property="og:image" content="https://jekyllchung.github.io/assets/media/ai-coordinator.webp"><title>當眾多AI Agents開始工作，需要一個Coordinator儀表板來管理｜Jekyll Research</title><style>:root{--ink:#15303d;--teal:#126e77;--pale:#eaf4f3;--gold:#ae610e;--edge:#d1dfdf;--quiet:#496474;--serif:Georgia,"Noto Serif CJK TC","Songti TC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:18px/1.92 system-ui,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+main{max-width:1030px;margin:auto;padding:0 38px 60px}
+header,footer,.fhead,.dtop,.sim,.unit,.step,.dr>div,.proj b{display:flex;align-items:center}
+header,footer,.fhead,.sim{justify-content:space-between}
+header{padding:21px 0 18px;border-bottom:1px solid var(--edge);margin-bottom:48px}
+.logo{font:bold 26px Georgia,serif;letter-spacing:-1px}
+.logo span,em,strong,a,.teal{color:var(--teal)}
+.ink{color:var(--ink)}.gold{color:#d58c35}
+header small,footer{font-size:14px;color:var(--quiet)}
+h1,h2{font-family:var(--serif);letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(31px,4.1vw,48px);line-height:1.45;margin:0;text-align:center}
+.dek{text-align:center;color:var(--teal);font-size:20px;margin:12px 0 24px}
+.hero{width:100%;display:block;max-width:860px;margin:20px auto}
+article>p,article>h2,blockquote{max-width:695px;margin:1em auto}
+article>p,blockquote{text-wrap:pretty}
+article>h2{line-height:1.52;font-size:29px;margin:2.05em auto .8em;border-top:1px solid var(--edge);padding-top:28px}
+h2 i{font:normal 22px Georgia;color:var(--teal);margin-right:16px;letter-spacing:.02em}
+blockquote{background:#f1f7f7;border-left:3px solid var(--teal);padding:18px 25px;font-size:17px}
+blockquote p{margin:0}blockquote p+p{margin-top:5px}
+article>p:last-child{font:600 25px/1.85 var(--serif);border-top:1px solid var(--teal);padding-top:18px}
+footer{padding-top:20px;margin-top:52px;border-top:1px solid var(--edge)}
+a{text-underline-offset:5px}
+.ic{width:23px;height:23px;flex:none}
+figure{margin:40px auto;max-width:900px;break-inside:avoid;background:white;border:1px solid var(--edge);padding:23px 30px 26px;font-size:16px;line-height:1.6}
+.fhead{color:var(--teal);font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:14px;font-weight:700;letter-spacing:.03em}
+.fhead small{font:16px Georgia,serif;color:var(--quiet);letter-spacing:0}
+.rh{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}
+.rh section{display:flex;flex-direction:column;text-align:center;align-items:center;padding:2px 8px 5px}
+.rh section+section{border-left:1px solid var(--edge)}
+.rh small{color:var(--gold);font-weight:650;font-size:15px}
+.rh b,.dtop span{font:700 25px/1.5 var(--serif)}
+.rh span{font-size:15px;color:var(--quiet);margin-bottom:4px}
+.rh strong{font-size:17px}
+.sketch{width:94%;max-width:235px;display:block;margin:9px 0 14px}
+.dtop{gap:18px;padding:17px 0 20px;line-height:1.2}
+.dtop b{font:normal 39px Georgia;color:var(--teal);letter-spacing:-1px}
+.dtop small{margin-left:auto;color:var(--quiet);font-size:14px}
+em{font-style:normal;color:var(--gold)}
+.dr{display:grid;grid-template-columns:23% auto max-content;align-items:center;gap:4px;padding:18px 14px;border-top:1px solid var(--edge)}
+.dr>div{gap:9px}
+.dr>div:first-child{font-weight:600}
+.dr .ic{color:var(--teal)}
+.dr>div:nth-child(2){display:block}
+.dr span,.unit span{font-size:15px;color:var(--quiet);display:block}
+.dr>div:last-child{color:var(--teal);font-size:15px}
+.dr>div:last-child .ic{width:19px}
+.dr.r2{background:#fff7ea;border-top:1px solid #f3d8ac}
+.r2>div:last-child,.r2 .ic{color:var(--gold)}
+.decision{padding:17px 16px;background:#f2f7f7}
+.sim{font-size:15px;color:var(--quiet);flex-wrap:wrap;gap:9px}
+button{border:1px solid var(--teal);font:inherit;font-weight:600;background:white;color:var(--teal);cursor:pointer;padding:6px 14px;border-radius:5px}
+button+button{margin-left:8px}
+button[aria-pressed=true]{background:var(--teal);color:white}
+button:focus-visible{outline:3px solid #c88430;outline-offset:2px}
+.decision p{margin:14px 0 0;font-size:16px;font-weight:550}
+.system{position:relative;margin:26px auto 18px}
+.sysmain{width:86%}
+.proj{display:flex;justify-content:space-around;background:var(--pale);padding:17px 0}
+.proj b{gap:9px;color:var(--teal);flex:1;justify-content:center;font-size:17px}
+.proj b+b{border-left:1px solid #b9d8d9}
+.crew{text-align:center;border:1px solid var(--edge);padding:10px;font-weight:600}
+.crew span{color:var(--quiet);margin-left:12px;font-size:14px;font-weight:400}
+.step{justify-content:center;gap:8px;color:var(--teal);font-size:14px;padding:9px}
+.step .ic{height:27px;width:27px}
+.unit{padding:14px 5%;background:#f3f8f8;gap:21px;min-height:88px}
+.unit b{font-size:20px}
+.unit .ic{height:36px;width:36px;color:var(--teal)}
+.secondary{margin-left:auto;font-size:16px}
+.dark{background:#135563;color:white}.dark span,.dark .ic{color:#ddf4f4}
+.boss{background:#fff7eb}.boss .ic,.boss b{color:var(--gold)}
+.loop{position:absolute;top:30px;bottom:43px;left:86%;width:9%;border:2px solid #c48430;border-left:0;border-radius:0 15px 15px 0}
+.loop:before{content:"";position:absolute;left:0;top:-6px;border:solid transparent;border-width:5px 10px 5px 0;border-right-color:#c48430}
+.loop span{position:absolute;right:0;top:50%;transform:translate(50%,-50%);writing-mode:vertical-rl;background:#fff;padding:14px 4px;letter-spacing:.13em;color:var(--gold);font-weight:600}
+.sysnote{font-size:14px;color:var(--quiet);border-top:1px solid var(--edge);padding-top:12px}
+@media(max-width:810px){
+main{padding:0 21px 45px}article>p{font-size:17px}figure{padding:16px}header{margin-bottom:34px}
+.rh strong{font-size:15px}.unit{gap:10px;padding:14px 12px}.unit b{font-size:18px}.unit span,.secondary{font-size:14px}.crew span{display:block;margin-left:0}
+.dr{padding:13px 8px}.dr>div:first-child{font-size:15px}
+}
+@media(max-width:680px){
+header{gap:10px;padding:16px 0}.logo{font-size:21px}header small{font-size:12px}
+h1{font-size:clamp(29px,7vw,38px)}.dek{font-size:16px;text-wrap:balance}.hero{width:calc(100% + 20px);margin-left:-10px}
+article>h2{font-size:23px}blockquote{padding:14px 16px;font-size:16px}article>p:last-child{font-size:21px}figure{margin:28px -7px;padding:14px}
+.fhead{font-size:14px}.fhead small{font-size:12px}.rh{display:block;margin:0}.rh section{padding:15px 0;display:grid;grid-template-columns:42% 1fr;text-align:left;column-gap:8px}
+.rh section+section{border-top:1px solid var(--edge);border-left:none}.sketch{grid-column:1;grid-row:1/5}.rh span,.rh small{font-size:13px}.rh strong{font-size:14px}.rh b{font-size:20px}
+.dtop{gap:8px;flex-wrap:wrap}.dtop span{font-size:18px}.dtop b{font-size:26px}.dtop small{font-size:12px}.dr{grid-template-columns:1fr auto;gap:8px}.dr>div:nth-child(2){grid-column:1/-1;grid-row:2}.dr span{font-size:14px}.dr>div:last-child{font-size:14px}.decision{padding:13px 9px}.decision p{font-size:15px}
+.proj b{flex-direction:column;font-size:14px;gap:4px}.crew,.crew span,.step{font-size:13px}.step{padding:7px 0}.step .ic{width:21px;height:21px}
+.unit{align-items:center;display:grid;grid-template-columns:28px 1fr;gap:4px 11px}.unit .ic{width:25px;height:25px}.secondary{margin:4px 0 0;grid-column:1/-1;border-top:1px solid #87afae60;padding-top:6px}.secondary br{display:none}.secondary br:after{content:' '}.loop span{font-size:14px}.unit b{font-size:17px}.unit span{font-size:13px}.sysnote{font-size:13px}.system{margin-top:17px}.loop{top:40px;bottom:54px}.sysmain{width:87%}.loop{left:87%;width:8%}footer{font-size:12px}
+}
+@media(max-width:390px){.fhead small{display:none}.rh section{grid-template-columns:37% 1fr}.dr b{font-size:15px}.dtop small{display:none}.sim button{padding:6px 10px}}
+@media print{header{margin-bottom:22px}body{font-size:15px}h2,blockquote{break-after:avoid}main{padding:0}figure{margin:20px 0}*{print-color-adjust:exact}.hero{max-width:580px}}
+[hidden]{display:none!important}
+.switch,.clocktop,.pick,.scale,.barline>div:first-child,.legend,.shortcuts,.result{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.switch,.clocktop,.pick,.scale{justify-content:space-between}
+.switch{padding-block:18px}
+.readout{background:#eef6f5;padding:20px 24px}
+.readout .lead,.clocktop span{font-size:14px;color:var(--teal)}
+.readout h3{font:700 22px/1.55 var(--serif);margin:8px 0}
+.readout p,.rare p{margin:5px 0}
+.insight{margin-top:17px;padding-top:12px;border-top:1px solid #c3d9d8;color:var(--teal);font-weight:600}
+dl{display:grid;grid-template-columns:105px 1fr;gap:10px}dt{color:var(--teal);font-weight:600}dd{margin:0}
+.lanes,.joins{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:12px}
+.lanes>div{background:var(--pale);padding:16px 4px}
+.lanes .ic{display:block;margin:0 auto 5px;color:var(--teal)}
+.lanes b{font-size:18px}.lanes span{display:block;font-size:14px}
+.lanes{margin-top:22px}.joins{color:var(--teal);font-size:15px;padding:12px 0}
+.rare{background:#fff7eb;color:var(--ink);padding:15px 24px;margin-top:20px;border-left:3px solid #c48430}
+.rare b{color:#904911}.rare small{color:var(--quiet)}
+.clocktop{margin:16px 0;font:700 23px/1.5 var(--serif)}.clocktop span{font:normal 14px system-ui}
+.pick output{font:bold 25px Georgia;color:var(--teal)}
+.clock input{display:block;cursor:pointer;margin:7px 0 0;width:100%;height:25px;accent-color:var(--teal)}
+.scale,.legend,.barline span{font-size:14px;color:var(--quiet)}
+.shortcuts{justify-content:center;gap:5px;margin:13px 0 20px}
+.shortcuts button{font-size:14px;padding:4px 13px}
+.legend{justify-content:flex-end;gap:15px;border-top:1px solid var(--edge);padding-top:13px}
+.legend span:before{content:'';display:inline-block;width:12px;height:12px;background:var(--teal);margin-right:5px}
+.legend span+span:before{background:#edbc78}
+.bar{display:flex;background:#f3f6f6;height:22px;margin:5px 0 14px}
+.bar i{background:var(--teal)}.bar i+i{background:#edbc78}
+.barline .w{margin-left:auto;color:#874709}
+.result{background:var(--pale);padding:13px 17px;margin:22px 0 14px}
+.result b{font-size:18px;color:var(--teal)}.result span{font-size:15px}
+.dash>.dr:first-child{border-top:0}
+@media(max-width:680px){dl{display:block}dt{margin-top:12px}.switch,.readout,.rare{font-size:15px}.switch button{padding:7px 10px}.readout,.rare{padding:13px}.readout h3{font-size:19px}.lanes b{font-size:15px}.lanes span,.joins{font-size:13px}.lanes{gap:6px}.legend{margin-bottom:10px}.barline>div:first-child{gap:5px}.barline span{font-size:13px}.barline b{font-size:15px}.shortcuts button{margin:0}header small{font-size:11px}.fhead span{letter-spacing:0}.fhead small{display:none}.secondary br{display:block}}
+@media print{.readout[hidden]{display:block!important}.readout{margin-top:8px}.switch,.shortcuts{display:none}}
+h1{font-size:clamp(28px,4.3vw,47px);line-height:1.46}h1 span{display:block}h1 span+span{color:var(--teal)}
+@media(max-width:680px){h1{font-size:clamp(22px,5.8vw,31px)}h1 span{display:inline}h1{max-width:22em;margin:auto;text-wrap:balance}.dek{font-size:15px}}
+.logo{text-decoration:none;color:var(--ink)}.hero{height:auto} @media(max-width:480px){header small{font-size:11px}.logo{font-size:20px}}</style></head>
+<body><main><header><a class="logo" href="/">Jekyll <span>Research</span></a><small>個人 AI 生態系　／　01</small></header>
+<h1><span>當眾多AI Agents開始工作，</span><span>需要一個Coordinator儀表板來管理</span></h1><p class="dek">從晶圓廠的九點晨會，談我怎麼管理分散在 GPT 和 Claude 的專案</p><img class="hero" alt="夜班與日班人員交接，資訊沿著線路匯入儀表板，主管點出需要決定的一項工作。" src="/assets/media/ai-coordinator.webp">
+<article><p>以前在晶圓廠當主管，早上九點進會議室，聽完各部門的報告，我大概就知道今天有哪些事得盯著。</p>
+<p>現在我有 GPT，也有 Claude。寫文章、做動畫、準備教材、架網站，各有各的 Project，裡頭還有不同的 AI Agent 分頭做事。</p>
+<p>如果我想知道這些專案昨天做到哪裡，今天該先回哪一個，難道要把每個 Project 都打開，自己讀一遍最後幾段對話？</p>
+<p>想想還滿有意思的。以前開晨會，是各部門來跟我報告。現在，換我每天挨個部門去問。</p>
+<p><strong>所以我想找個「大總管」，替我把這場晨會準備好。我叫它 Coordinator。</strong></p>
+<h2 id="01-同一座工廠誰需要知道多少事"><i>01</i>同一座工廠，誰需要知道多少事？</h2>
+<p>我以前在半導體代工廠工作，公司裡有直接人員，也有間接人員。</p>
+<p>直接人員一般要輪班。早班同仁到廠，先跟晚班交接。昨天晚上有沒有異常？哪些事還沒做完？今天有沒有哪一批貨特別急？</p>
+<p>交接完，就依照電腦派工的指示，到各站執行生產任務。至於真正動手「做」晶圓的，當然還是機台。</p>
+<p>間接人員裡也有一部分要輪班。早班工程師來了，一樣要找夜班工程師。假如昨晚有一台機器出了問題，查到哪裡、試過什麼、還有哪些事情要確認，這些都得講清楚。</p>
+<p>我當時是主管，通常早上九點開始晨會，聽各部門例行的生產報告。每週還有主管會議，各部門主管把進度提出來，總經理可以掌握整間公司的狀況，我也有機會知道隔壁部門在忙什麼。</p>
+<p>拿同一台機器來說，晨會上我可能會問，這台機器什麼時候能恢復？會不會影響那批急件？</p>
+<p>可是，如果現在要我穿上無塵衣，進去接夜班工程師的工作，光憑剛才聽到的晨會報告，夠不夠？</p>
+<figure id="fig1"><div class="fhead"><span>FIG. 01　/　從交班到主管會議</span><small>Jekyll Research</small></div><div class="rh"><section><small>換班</small><b>交接簿</b><svg class="sketch" viewBox="0 0 228 102" aria-hidden="true"><path d="M38 51h154" stroke="#76a4aa" fill="none"/><path d="M66 47l5 4-5 4M157 47l5 4-5 4" stroke="#237c83" stroke-width="1.5" fill="none"/><g class="ink"><circle cx="33" cy="51" r="22" fill="currentColor"/><g style="color:white" transform="translate(21.34 39.34) scale(0.9716666666666667)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic moon" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/><path d="M16 3v5m-2.5-2.5h5"/></svg></g></g><g class="teal"><circle cx="114" cy="51" r="32" fill="currentColor"/><g style="color:white" transform="translate(97.03999999999999 34.04) scale(1.4133333333333333)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic book" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/><path d="M5 9h4m-4 4h3m7-4h4m-4 4h3"/></svg></g></g><g class="gold"><circle cx="196" cy="51" r="22" fill="currentColor"/><g style="color:white" transform="translate(184.34 39.34) scale(0.9716666666666667)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic sun" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg></g></g></svg><span>早晚班接力</span><strong>查過什麼，接著怎麼查？</strong></section><section><small>09:00</small><b>晨會</b><svg class="sketch" viewBox="0 0 228 102" aria-hidden="true"><g fill="none" stroke="#6197a1" stroke-width="1.4"><path d="M38 19C85 19 65 51 112 51H176M38 51H112M38 83C85 83 65 51 112 51"/><path d="M154 47l5 4-5 4"/></g><g class="teal"><circle cx="33" cy="19" r="14" fill="currentColor"/><g style="color:white" transform="translate(25.58 11.58) scale(0.6183333333333333)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic pen" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M4 16l1-4L16 1l4 4L9 16l-5 1zM14 3l4 4"/></svg></g></g><g class="teal"><circle cx="33" cy="51" r="14" fill="currentColor"/><g style="color:white" transform="translate(25.58 43.58) scale(0.6183333333333333)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic globe" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></g></g><g class="teal"><circle cx="33" cy="83" r="14" fill="currentColor"/><g style="color:white" transform="translate(25.58 75.58) scale(0.6183333333333333)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic class" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v13l11 3 11-3V6M1 6l11-4 11 4-11 4zM12 10v12M5 11l3 1m-3 3 3 1m8-4 3-1m-3 5 3-1"/></svg></g></g><g class="ink"><circle cx="108" cy="51" r="26" fill="currentColor"/><g style="color:white" transform="translate(94.22 37.22) scale(1.1483333333333334)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic board" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M6 14v-3m5 3V7m5 7V9"/></svg></g></g><g class="gold"><circle cx="192" cy="51" r="21" fill="currentColor"/><g style="color:white" transform="translate(180.87 39.87) scale(0.9275000000000001)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic wait" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v7m0 4h.01"/></svg></g></g></svg><span>各部門回報異常</span><strong>哪一批急件會受影響？</strong></section><section><small>每週</small><b>主管會議</b><svg class="sketch" viewBox="0 0 228 102" aria-hidden="true"><path d="M26 59Q115 -30 200 59M26 59Q115 125 200 59M26 59H200" stroke="#69a4aa" fill="none" stroke-dasharray="4 3"/><g class="teal"><circle cx="33" cy="58" r="21" fill="currentColor"/><g style="color:white" transform="translate(21.869999999999997 46.87) scale(0.9275000000000001)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic pen" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M4 16l1-4L16 1l4 4L9 16l-5 1zM14 3l4 4"/></svg></g></g><g class="ink"><circle cx="113" cy="32" r="23" fill="currentColor"/><g style="color:white" transform="translate(100.81 19.81) scale(1.0158333333333334)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic globe" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></g></g><g class="teal"><circle cx="193" cy="58" r="21" fill="currentColor"/><g style="color:white" transform="translate(181.87 46.87) scale(0.9275000000000001)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic class" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v13l11 3 11-3V6M1 6l11-4 11 4-11 4zM12 10v12M5 11l3 1m-3 3 3 1m8-4 3-1m-3 5 3-1"/></svg></g></g><g class="gold"><circle cx="113" cy="78" r="13" fill="currentColor"/><g style="color:white" transform="translate(106.11 71.11) scale(0.5741666666666667)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="ic arrow" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></g></g></svg><span>跨部門交換進度</span><strong>誰的成果可以共用？</strong></section></div></figure>
+
+<h2 id="02-我在兩邊都開了-project卻很少想換班"><i>02</i>我在兩邊都開了 Project，卻很少想換班</h2>
+<p>GPT 和 Claude 各有擅長的地方。我會看專案的特性，決定在哪一邊開 Project。有些專案我兩邊都有開。</p>
+<p>不過，一旦開始做，對我來說，最有效率的方式通常還是回到原來的 Project，把事情做完。</p>
+<p>因為在來來回回的討論裡，累積了很多最後成品上看不到的東西。</p>
+<p>就拿你正在讀的這篇文章來說。第一版寫到，只要把交接簿寫好，今天 Claude 值夜班，明天 GPT 就可以接著做。讀起來很順，連我以前在晶圓廠輪班交接的比喻都用上了。</p>
+<p>偏偏我看完以後，第一個想補充的就是，<strong>能不換班，最好還是不要換班。</strong></p>
+<p>假如我把第一版丟給另一個 AI，只交代「幫我把這篇文章修得更好」，它很可能把那段輪班的故事寫得更精彩。</p>
+<p>那就愈改愈遠了。</p>
+<p>所以我希望各個 Agent 繼續在熟悉的 Project 裡工作。Coordinator 只需要替我把各案的進度放在一起，讓我看得出哪裡需要幫忙。</p>
+<h2 id="03-我說收工的時候ai-到底寫了什麼"><i>03</i>我說「收工」的時候，AI 到底寫了什麼？</h2>
+<p>我在 GitHub 開了一個私人儲存庫，當作不同專案的交換區。我跟 AI 約好，說「收工」時，請它用五個欄位整理這次的進度，每項一句話。</p>
+<p>拿這篇文章第一版收到回饋的那天來說，收工摘要可以這樣寫。</p>
+<blockquote>
+<p><strong>Project</strong>　個人 AI 生態系文章</p>
+<p><strong>目前進度</strong>　圖文初稿已完成，收到作者兩點回饋。</p>
+<p><strong>下一步</strong>　修正輪班的說法，將工作瓶頸另寫一篇。</p>
+<p><strong>卡住的地方</strong>　還沒驗證另一個 AI 只讀摘要能否接續改稿。</p>
+<p><strong>新點子</strong>　拿同一篇文章，試試看給不同資料會改出什麼結果。</p>
+</blockquote>
+<p>我隔幾天再看到這五行，知道文章還沒定稿，也知道下次要處理哪兩件事。</p>
+<p>可是，假如你是接手的 AI，讀到「修正輪班的說法」，你知道我要怎麼修嗎？</p>
+<figure id="fig2"><div class="fhead"><span>FIG. 02　/　同一篇文章，兩種讀法</span><small>Jekyll Research</small></div><div class="switch"><span>今天，換你來讀這份紀錄。</span><div><button data-view="brief" aria-pressed="true">我看進度</button><button data-view="full" aria-pressed="false">AI 接手改稿</button></div></div>
+<section id="brief" class="readout"><div class="lead">Coordinator 儀表板　／　掌握目前狀態</div><h3>初稿完成，待修改</h3><p>已收到兩點回饋。修正輪班的說法，將工作瓶頸另寫一篇。</p><div class="insight">看得出還沒定稿。看不出作者希望怎麼改。</div></section>
+<section id="full" class="readout" hidden><div class="lead">接手者　／　工作文件節錄示例</div><h3>把重點放在跨專案管理，說清楚何時才需要換手。</h3><dl><dt>要讀的資料</dt><dd>這次要改的 HTML 原稿、插圖和作者的兩點回饋。</dd><dt>作者的取捨</dt><dd>平常留在原 Project。五行摘要能報進度，還不足以直接換手。</dd><dt>修改範圍</dt><dd>保留晶圓廠和影片共用的例子。拆出老闆兼派工的段落，另寫一篇。</dd><dt>驗收方式</dt><dd>先試改一段，再核對圖文是否一致。只交修訂稿，先不發布。</dd></dl><div class="insight">有了這些資料，才值得試做。能否接續，還得看試改結果。</div></section></figure>
+
+<p>真有一天非換不可，我想試試看，請原來的 AI 在收工時多寫一份 Markdown（.md）檔，把用過的材料、做過的決定、曾經走過又放棄的方向，以及下一步要怎麼驗收，一起整理出來。該附的檔案也得讓接手的人找得到、打得開。</p>
+<p>至於這份文件夠不夠用？我會請接手的 AI 先改一小段。看看它能不能說清楚，為什麼同樣五行字，放在 Coordinator 儀表板上已經夠我掌握進度，交給另一個 AI 卻未必夠它接手改稿。</p>
+<p>如果還要我從頭解釋一遍，這次交接就沒省到多少事。要我每次收工都做這麼大一套，我大概也會先問，明天回原來的 Project 繼續做就好了，何必呢？</p>
+<h2 id="04-隔壁部門已經做過了我怎麼知道"><i>04</i>隔壁部門已經做過了，我怎麼知道？</h2>
+<p>以前在主管會議上，我聽到別的部門在做某件事，有時候最有用的反應就是一句話。</p>
+<p>「咦，你們已經做了這個？那我們幹嘛再做一次？」</p>
+<p>前幾天，我把 <a href="https://jekyllchung.github.io/articles/cpu-gpu-kitchen/">CPU 是主廚，GPU 是萬鍋廚房</a> 做成文章，裡頭有一支 64 秒的動畫。後來做 <a href="https://jekyllchung.github.io/about/">About Me 人生地圖</a>，「溝通」和「實作」兩個地方都連到了這篇文章。</p>
+<p>假設下一堂課要跟學生解釋平行運算，我希望 Coordinator 看到教材專案的需求，再對照網站專案的成果，就能提醒我一句。</p>
+<p>「你前幾天做的那支廚房動畫，要不要拿來上課？」</p>
+<p>它得知道有這支影片、講什麼、放在哪裡。至於我當初為了把影片放上網站，在 GitHub 的「允許」按鈕上折騰了多久，備課的時候可以先跳過。</p>
+<p>哪天我要把這支動畫改成 30 秒，事情就不同了。哪裡有可以修改的原始檔？哪些鏡頭可以刪？刪掉哪一段，主廚和鍋子的比喻就講不通了？</p>
+<p><strong>同一支影片，拿來上課跟接手修改，需要的資料差這麼多。</strong></p>
+<h2 id="05-打開-coordinator-儀表板我想看到什麼"><i>05</i>打開 Coordinator 儀表板，我想看到什麼？</h2>
+<p>目前我把各專案的收工摘要放進 GitHub 的私人交換區，再請 Claude 讀取、彙整，做成一個手機和電腦都能看的私人儀表板。每次要看最新進度，得先請 Claude 重新讀取。</p>
+<p>我最想先看到三件事。<strong>上次做完了什麼？現在卡在哪裡？接下來該回哪個 Project，做哪一件事？</strong></p>
+<figure id="fig3"><div class="fhead"><span>FIG. 03　/　Coordinator 如何彙整各專案進度</span><small>Jekyll Research</small></div><div class="lanes">
+<div><svg viewBox="0 0 24 24" aria-hidden="true" class="ic book" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/><path d="M5 9h4m-4 4h3m7-4h4m-4 4h3"/></svg><b>GPT 的 Project</b><span>在原討論串繼續工作</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class="ic book" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/><path d="M5 9h4m-4 4h3m7-4h4m-4 4h3"/></svg><b>Claude 的 Project</b><span>在原討論串繼續工作</span></div></div>
+<div class="joins"><span>↓　收工摘要</span><span>↓　收工摘要</span></div>
+<div class="unit"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic list" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h.1m4 0h6M7 12h.1m4 0h6m-10 4h.1m4 0h6"/></svg><div><b>GitHub 私人交換區</b><span>各專案的進度、下一步、卡點與新點子</span></div></div>
+<div class="step"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic down" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v19m-6-6 6 6 6-6"/></svg>請 Claude 讀取、彙整</div>
+<div class="unit dark"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic board" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M6 14v-3m5 3V7m5 7V9"/></svg><div><b>Coordinator 儀表板</b><span>看完各案進度，回到原 Project 繼續工作。</span></div></div>
+<div class="rare"><b>只有非換手不可時，才另外準備</b><p>詳細的 Markdown 文件　＋　可用的工作檔　→　由接手者試做</p><small>這一步仍待驗證，平常的收工摘要不包含完整討論。</small></div></figure>
+
+<p>這就很像以前早上九點，各部門把進度帶進會議室。開完會，大家還是回到自己的部門做事。</p>
+<p>目前這張儀表板能幫我彙整進度。下一步，我希望 Coordinator 也能像每週的主管會議一樣，把不同專案的事情連起來。前面提到的「教材可以借用廚房動畫」，就是我想讓它主動發現的事。</p>
+<p>這大概就是我想在各個 Project 之上，多留的一層記憶。寫文章的 AI 記得那支動畫當初怎麼做，做教材的 AI 記得學生哪裡容易聽不懂。Coordinator 則要記得，這兩件事有關係。</p>
+<p><strong>以後早上九點，我希望打開一張儀表板，就知道今天該先去哪個部門，也知道哪些部門值得找來一起開個會。</strong></p>
+</article><footer><a href="/#articles">← 回到文章列表</a><span>2026.12.22</span></footer></main><script>const views=document.querySelectorAll('[data-view]');
+for(const b of views)b.onclick=()=>{
+ for(const x of views){
+  x.setAttribute('aria-pressed',String(b===x));
+  document.getElementById(x.dataset.view).hidden=b!==x;
+ }
+}</script></body></html>
