@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="從知識、觀察、溝通、信念、體能、實作與足跡，探索 Jekyll Research 的互動人生時間軸。"><title>我的知識與人生地圖 | Jekyll Research</title>
+<meta name="title-en" content="My life and ideas | Jekyll Research" data-zh="我的知識與人生地圖 | Jekyll Research">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="map.css">
+<script defer src="/assets/site.js"></script><script defer src="icons.js"></script><script defer src="content.js"></script><script defer src="timeline.js"></script><script defer src="map.js"></script>
+</head><body id="top"><header class="topbar"><div class="wrap header"><a class="brand" href="/">Jekyll <b>Research</b></a><div class="header-right"><nav class="nav" aria-label="Navigation"><a href="/" data-zh="首頁" data-en="Home">首頁</a><a href="/#topics" data-zh="主題" data-en="Topics">主題</a><a href="/#articles" data-zh="文章" data-en="Articles">文章</a><a href="./" aria-current="page" data-zh="關於我" data-en="About me">關於我</a></nav><div class="langs" role="group" aria-label="語言 / Language"><button data-language="zh-Hant" aria-pressed="true" lang="zh-Hant">中文</button><button data-language="en" aria-pressed="false" lang="en">EN</button></div></div></div></header>
+<main class="wrap atlas">
+<section class="intro">
+<div class="over" data-zh="ABOUT ME" data-en="ABOUT ME">ABOUT ME</div>
+<h1 data-view="zh">我的知識與<span>人生地圖</span></h1>
+<h1 data-view="en">My life <span>and ideas</span></h1>
+<p data-zh="拿掉頭銜，你會怎麼認識我？從我在想的問題、動手做的事，到我走過的地方，選一個起點吧。" data-en="How would you get to know me without a job title? Start with a question I’m exploring, something I’ve made or a place I’ve been."></p>
+</section>
+<figure class="explorer"><div class="stage">
+<canvas id="orbits" aria-hidden="true"></canvas>
+<img src="portrait.webp" width="1024" height="1536" alt="" draggable="false">
+<canvas id="lines" aria-hidden="true"></canvas>
+<div id="points" role="group" aria-label="人生地圖 / Life map"></div></div>
+<figcaption><span id="pointer"></span><span data-zh="移到人物上的光點或點選標籤，探索不同面向" data-en="Hover over a point or select a label to explore"></span></figcaption></figure>
+<section class="detail" id="detail" aria-labelledby="current">
+<section class="timeline" aria-labelledby="timeTitle">
+<div class="time-top">
+ <h2 id="timeTitle" data-zh="人生時間軸" data-en="Life timeline">人生時間軸</h2>
+ <output for="years" id="asof"></output>
+ <button type="button" id="latest" data-zh="全部" data-en="All">全部</button>
+</div>
+<div class="track">
+ <input type="range" id="years" step="1" aria-labelledby="timeTitle" aria-describedby="timeHint">
+ <div id="ticks"></div>
+</div>
+<div class="milestones" id="milestones"></div>
+<div class="time-note" id="timeHint"></div>
+</section>
+<div class="heading"><div id="emblem"></div><h2 id="current" aria-live="polite"></h2><div class="traverse"><button id="prev"></button><button id="next"></button></div></div>
+<div id="story"></div><div id="records"></div>
+</section>
+</main>
+<footer><div class="wrap base"><div class="signature">Jekyll Research</div><a href="#top" data-zh="回到頂端 ↑" data-en="Back to top ↑">回到頂端 ↑</a></div></footer>
+
+</body></html>
