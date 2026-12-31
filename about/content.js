@@ -25,6 +25,7 @@ const moments=[
  {key:'industry',date:'2018',area:'mind',field:1,title:['從研究室走進半導體產業','Moved from the lab into the semiconductor industry']},
  {key:'production',date:'2019',area:'mind',field:1,title:['帶領事業團隊，把產品做到量產','Led a business team and took products into mass production']},
  {key:'restart',date:'2024.11',area:'heart',title:['公司解散，重新出發','My company closed, and I started over']},
+ {key:'quantum',date:'2025',area:'mind',field:2,title:['投入量子晶片開發研究','Began research and development on quantum chips']},
  {key:'with-ai',date:'2026.12',area:'hands',title:['和 AI 一起做了 15 個專案，三個網站上線','Fifteen projects built with AI, three websites launched']}
 ];
 const readings=[
@@ -38,7 +39,7 @@ const readings=[
 const fields=[
  {icon:'BrainCircuit',name:['人工智慧','AI'],note:['2026 年，我和 Gemini、GPT、Claude 三個夥伴一起做事，題目從族譜、提琴到健康數據都有。AI 是我走進其他領域的橋。','In 2026 I worked with three partners, Gemini, GPT and Claude, on everything from family history to violins and health data. AI is my bridge into other fields.'],refs:[5,2,1,0]},
  {icon:'Cpu',name:['半導體','Chips'],note:['我從薄膜和元件的研究做起，後來在晶圓廠當主管，帶領產品進入量產。現在的題目，是把 AI 導入半導體產業。','I started with thin films and devices, then managed a team in a wafer fab and took products into mass production. My current topic is bringing AI into the semiconductor industry.'],refs:[1]},
- {icon:'Atom',name:['量子與材料','Quantum'],note:['材料薄到只剩幾層原子時，換一種堆疊方式，電子的行為就可能改變。我正在讀二維材料，也在學量子程式設計。','When a material is only a few atoms thick, stacking it differently can change how its electrons behave. I am reading about 2D materials and learning quantum programming.'],refs:[]},
+ {icon:'Atom',name:['量子與材料','Quantum'],note:['2025 年起，我投入量子晶片的開發研究，也在讀二維材料、學量子程式設計。材料薄到只剩幾層原子時，換一種堆疊方式，電子的行為就可能改變。','Since 2025 I have worked on quantum chip research and development, while reading about 2D materials and learning quantum programming. When a material is only a few atoms thick, stacking it differently can change how its electrons behave.'],refs:[]},
  {icon:'AudioWaveform',name:['聲學與提琴','Acoustics'],note:['我的博士研究做的是聲波元件，現在研究提琴的音色受哪些因素影響。一個在晶片上，一個在木頭裡，講的都是振動。','My PhD was on acoustic wave devices. Now I study what shapes the sound of a violin. One lives on a chip and the other in wood, but both are about vibration.'],refs:[]},
  {icon:'ScrollText',name:['人文','Humanities'],note:['我把生成式 AI 和唯識學放在一起思考，也查史料、整理族譜，還構想過一盤「文學象棋」，讓不同的文風輪流接招，合寫一篇小說。','I think about generative AI alongside Yogacara Buddhist thought. I also research archives for a family history, and devised “literary chess”, in which different writing styles take turns to build one story.'],refs:[5]},
  {icon:'Handshake',name:['商業與市場','Business'],note:['我帶過事業團隊，也到歐美日韓做過商業對接。遇到股市震盪，我用做研究的方法，把走勢拆開來看。','I have led a business team and met partners in Europe, North America, Japan and Korea. When the stock market swings, I take the pattern apart the way a researcher would.'],refs:[3]}
