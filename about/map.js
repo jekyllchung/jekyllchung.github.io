@@ -39,7 +39,7 @@ function choose(i,explicit=false){
  }
 }
 function buttons(){
- pointList.innerHTML=areas.map((a,i)=>'<button type="button" id="tag'+i+'" class="tag '+(a.label[0]<50?'left':'right')+'" aria-controls="detail">'+svg(a.icon)+tr(a.name)+'</button><button tabindex="-1" id="pin'+i+'" class="pin" aria-label="'+tr(a.title)+'" aria-controls="detail"><i></i></button>').join('');
+ pointList.innerHTML=areas.map((a,i)=>'<button type="button" id="tag'+i+'" class="tag '+(a.label[0]<50?'left':'right')+'" aria-controls="detail">'+svg(a.icon)+'<b>'+tr(a.name)+'</b><span class="say">'+tr(a.lead)+'<small>'+t('完整介紹在右邊 →','Full story on the right →')+'</small></span></button><button tabindex="-1" id="pin'+i+'" class="pin" aria-label="'+tr(a.title)+'" aria-controls="detail"><i></i></button>').join('');
  areas.forEach((a,i)=>['tag','pin'].forEach(k=>{
   const el=$('#'+k+i);
   el.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(hoverId);hoverId=setTimeout(()=>choose(i),105)}};
@@ -62,6 +62,7 @@ function world(box){
   m.className=!activeId?'':id===activeId?'chosen':'dim';box.append(m)
  })
 }
+let shown=-1;
 function render(){
  showTimeline();
  const a=areas[current];areas.forEach((_,i)=>{$('#tag'+i).setAttribute('aria-pressed',String(i===current));$('#pin'+i).classList.toggle('active',i===current)});
@@ -83,6 +84,11 @@ function render(){
   all('[data-place]').forEach(b=>b.onclick=()=>{const id=b.dataset.place;activeId=activeId===id?'':id;render();$('[data-place="'+id+'"]').focus({preventScroll:true})});
  }
  all('[data-field]').forEach((b,i)=>b.onclick=()=>{field=i;render();$('[data-field="'+i+'"]').focus({preventScroll:true})});
+ if(shown!==current){
+  const box=$('#detail');
+  if(shown>=0){box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}
+  shown=current;
+ }
  draw()
 }
 $('#next').onclick=()=>choose((current+1)%7,true);$('#prev').onclick=()=>choose((current+6)%7,true);
