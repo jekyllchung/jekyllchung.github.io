@@ -2,7 +2,7 @@
 // To leave your own visits out, open the site once with #no-count at the end of the address (#count undoes it).
 (() => {
   'use strict';
-  const ENDPOINT = window.JR_VISITS_ENDPOINT ?? '';
+  const ENDPOINT = window.JR_VISITS_ENDPOINT ?? 'https://script.google.com/macros/s/AKfycbxuOCKs3zJVdIVilgUU7hegbvD0swblm6tM4igDSEbmHY7GQSNvBU5eccFQ_0ncRVlm6g/exec';
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   if (location.hash === '#no-count' || location.hash === '#count') {
     const off = location.hash === '#no-count';
