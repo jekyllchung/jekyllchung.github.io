@@ -68,7 +68,7 @@ function render(){
  const a=areas[current];areas.forEach((_,i)=>{$('#tag'+i).setAttribute('aria-pressed',String(i===current));$('#pin'+i).classList.toggle('active',i===current)});
  $('#prev').ariaLabel=t('上一項','Previous')+' · '+tr(areas[(current+6)%7].title);$('#next').ariaLabel=t('下一項','Next')+' · '+tr(areas[(current+1)%7].title);
  $('#current').textContent=tr(a.title);$('#emblem').innerHTML=svg(a.icon);
- const datedIntro=a.id==='mind'||a.refs;
+ const datedIntro=a.id==='mind'||a.refs&&!a.note;
  let s=!datedIntro||cutoff===null||(a.refs||[0,1]).every(i=>inTime(readings[i],cutoff))
   ? '<p class="'+(a.note?'quote':'')+'">'+tr(a.body)+'</p>' : '';
  let records=entries.filter(e=>e.area===a.id&&inTime(e,cutoff)).sort((a,b)=>dateCode(b.date)-dateCode(a.date)||b.date.localeCompare(a.date,'en',{numeric:true}));
