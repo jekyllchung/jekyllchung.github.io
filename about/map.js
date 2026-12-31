@@ -69,10 +69,11 @@ function render(){
  $('#prev').ariaLabel=t('上一項','Previous')+' · '+tr(areas[(current+6)%7].title);$('#next').ariaLabel=t('下一項','Next')+' · '+tr(areas[(current+1)%7].title);
  $('#current').textContent=tr(a.title);$('#emblem').innerHTML=svg(a.icon);
  const datedIntro=a.id==='mind'||a.refs&&!a.note;
- let s=!datedIntro||cutoff===null||(a.refs||[0,1]).every(i=>inTime(readings[i],cutoff))
+ let s=!datedIntro||cutoff===null||(a.intro||a.refs||[0,1]).every(i=>inTime(readings[i],cutoff))
   ? '<p class="'+(a.note?'quote':'')+'">'+tr(a.body)+'</p>' : '';
  let records=entries.filter(e=>e.area===a.id&&inTime(e,cutoff)).sort((a,b)=>dateCode(b.date)-dateCode(a.date)||b.date.localeCompare(a.date,'en',{numeric:true}));
  const emptyAtTime='<p class="helper">'+t('這個面向在所選時間還沒有紀錄。','No entries in this area by this date.')+'</p>';
+ if(a.more&&inTime(readings[a.more.ref],cutoff))s+='<p>'+tr(a.more.text)+'</p>';
  if(a.note)s+='<p>'+tr(a.note)+'</p>';
  if(a.id==='mind'){
   let f=fields[field];s+='<div class="network">'+fields.map((x,i)=>'<button data-field="'+i+'" aria-pressed="'+(field===i)+'"><i>'+svg(x.icon)+'</i>'+tr(x.name)+'</button>').join('')+'</div>';
@@ -81,7 +82,7 @@ function render(){
   if(cutoff!==null&&!records.length&&!f.refs.some(i=>inTime(readings[i],cutoff)))s+=emptyAtTime;
  }else if(a.refs){s+=articles(a.refs);if(!s&&!records.length)s=emptyAtTime}
  if(a.id==='world'){s+='<div class="world" id="map"></div>';if(!records.length)s+=cutoff!==null?emptyAtTime:'<p class="helper">'+t('旅行故事將陸續標在這張地圖上。','Travel stories will appear here as they are shared.')+'</p>'}
- if(a.id==='body'&&!records.length)s+='<p class="helper">'+t('目前還沒有公開的運動紀錄。','No training logs have been shared yet.')+'</p>';
+ if(a.id==='body'&&!a.refs&&!records.length)s+='<p class="helper">'+t('目前還沒有公開的運動紀錄。','No training logs have been shared yet.')+'</p>';
  $('#story').innerHTML=s;
  if(a.id==='world'){world($('#map'),records);if(activeId)records.sort((x,y)=>Number(y.id===activeId)-Number(x.id===activeId))}
  all('[data-field]').forEach((b,i)=>b.onclick=()=>{field=i;render();$('[data-field="'+i+'"]').focus({preventScroll:true})});

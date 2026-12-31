@@ -21,9 +21,10 @@ function yearRange(data, now) {
   return [Math.min(last-5,...years),last];
 }
 
-let cutoff = null;
+let cutoff = null, milestone = null;
 function moveThroughTime(code, article = null) {
   cutoff = code;
+  milestone = article ? article.key : null;
   if (areas[current].id === 'world') activeId = '';
   if (article) {
     field = 0;
@@ -41,7 +42,7 @@ function showTimeline() {
   range.max = last;
   range.value = year;
   range.style.setProperty('--pos',100*(year-first)/(last-first)+'%');
-  const isDay = cutoff !== null && cutoff % 10000 !== 1231;
+  const isDay = milestone !== null;
   const label = isDay ? [year,String(Math.floor(cutoff/100)%100).padStart(2,'0'),String(cutoff%100).padStart(2,'0')].join('.') : String(year);
   $('#asof').textContent = label;
   range.setAttribute('aria-valuetext',cutoff === null ? t('全部年份','All years') : t('截至 ','Through ')+label);
@@ -78,7 +79,7 @@ function showTimeline() {
     b.ariaLabel=t('回到 ','Go to ')+r.date+' · '+b.title;
     b.innerHTML='<time>'+r.date+'</time>'+tr(r.short);
     b.classList.toggle('seen',inTime(r,cutoff));
-    b.setAttribute('aria-pressed',String(cutoff===dateCode(r.date)));
+    b.setAttribute('aria-pressed',String(milestone===r.key));
   });
   const shown = data.filter(x=>inTime(x,cutoff)).length;
   const hint=$('#timeHint');
