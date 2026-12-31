@@ -94,7 +94,6 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 .detail .row{font-size:.93rem;padding:10px 0}
 .places{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .places button{text-align:left;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.88rem;line-height:1.6;color:#4c636c}
-.places button:last-child:nth-child(odd){grid-column:1/-1}
 .places b{display:block;color:var(--teal);font-size:.95rem}
 .places button[aria-pressed=true]{background:var(--pale);border-color:var(--teal)}
 .atlas{grid-template-rows:auto 1fr auto}
@@ -110,3 +109,8 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 @media(max-width:1000px){.milestones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.timeline{width:100%}.milestones{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.places{grid-template-columns:1fr}.milestones button{padding:9px 10px 8px;font-size:.86rem}}
+.world i{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 1px #b9874488}
+.world i.chosen{width:14px;height:14px;box-shadow:0 0 0 1px var(--gold),0 0 0 5px #e7aa4e40}
+.world i.dim{background:#b9cecf;box-shadow:none;width:8px;height:8px;border-width:1px}
+.places button{display:flex;flex-direction:column;align-items:flex-start}
+.places strong{font-weight:600;color:var(--dark);line-height:1.5;margin:1px 0 2px}

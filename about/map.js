@@ -53,13 +53,13 @@ function buttons(){
 function articles(refs){
  if(!refs.length)return '';
  return '<div class="list">'+refs.map(i=>{let item=readings[i];return '<a class="row" href="https://jekyllchung.github.io/articles/'+item.key+'/?lang='+document.documentElement.lang+'">'+svg('BookOpen')+'<span>'+tr(item.title)+'</span><time>'+item.date+'</time></a>'}).join('')+'</div>'}
-function world(box,values,editable=false){
+function world(box){
  box.innerHTML='<canvas aria-hidden="true"></canvas>';const c=box.firstElementChild,ctx=preparedCanvas(c,600,248);
  for(let i=0;i<9300;i++)if(land.charCodeAt(i>>3)&(128>>(i%8))){ctx.beginPath();ctx.fillStyle='#78aab2';ctx.arc(2+i%150*4,2+Math.floor(i/150)*4,1.43,0,Math.PI*2);ctx.fill()}
- values.filter(x=>x.lat!=null&&x.lon!=null).forEach(x=>{
-  let m=document.createElement('button');m.type='button';m.innerHTML=svg('MapPin');m.ariaLabel=x.title||t('標記位置','Pin');m.title=m.ariaLabel;m.style.left=(x.lon+180)/3.6+'%';m.style.top=(85-x.lat)/1.45+'%';m.classList.toggle('chosen',editable||x.id===activeId);
-  if(editable){m.tabIndex=-1;m.setAttribute('aria-hidden','true')}else m.onclick=()=>{activeId=activeId===x.id?'':x.id;render()};
-  box.append(m)
+ const dots=places.flatMap(g=>g.points.map(p=>[g.id,...p])).sort((x,y)=>Number(x[0]===activeId)-Number(y[0]===activeId));
+ dots.forEach(([id,lat,lon,name])=>{
+  const m=document.createElement('i');m.title=tr(name);m.style.left=(lon+180)/3.6+'%';m.style.top=(85-lat)/1.45+'%';
+  m.className=!activeId?'':id===activeId?'chosen':'dim';box.append(m)
  })
 }
 function render(){
@@ -74,12 +74,12 @@ function render(){
   const f=fields[field];refs=f.refs;
   s+='<div class="network">'+fields.map((x,i)=>'<button data-field="'+i+'" aria-pressed="'+(field===i)+'"><i>'+svg(x.icon)+'</i>'+tr(x.name)+'</button>').join('')+'</div><p>'+tr(f.note)+'</p>';
  }
- if(a.id==='world')s+='<div class="world" id="map"></div><div class="places">'+places.map(p=>'<button data-place="'+p.id+'" aria-pressed="'+(p.id===activeId)+'"><b>'+tr(p.title)+'</b><span>'+tr(p.note)+'</span></button>').join('')+'</div>';
+ if(a.id==='world')s+='<div class="world" id="map"></div><div class="places">'+places.map(p=>'<button data-place="'+p.id+'" aria-pressed="'+(p.id===activeId)+'"><b>'+tr(p.title)+'</b><strong>'+tr(p.where)+'</strong><span>'+tr(p.note)+'</span></button>').join('')+'</div>';
  const list=articles(refs);
  if(list)s+='<h3 class="more">'+t('延伸閱讀','Read more')+'</h3>'+list;
  $('#story').innerHTML=s;
  if(a.id==='world'){
-  world($('#map'),places.map(p=>({...p,title:tr(p.title)})));
+  world($('#map'));
   all('[data-place]').forEach(b=>b.onclick=()=>{const id=b.dataset.place;activeId=activeId===id?'':id;render();$('[data-place="'+id+'"]').focus({preventScroll:true})});
  }
  all('[data-field]').forEach((b,i)=>b.onclick=()=>{field=i;render();$('[data-field="'+i+'"]').focus({preventScroll:true})});
