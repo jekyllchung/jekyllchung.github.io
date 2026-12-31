@@ -21,19 +21,27 @@ function yearRange(data, now) {
   return [Math.min(last-5,...years),last];
 }
 
-let cutoff = null;
-function moveThroughTime(code, article = null) {
+let cutoff = null, milestone = null;
+function moveThroughTime(code, event = null) {
   cutoff = code;
+  milestone = event ? event.key : null;
   if (areas[current].id === 'world') activeId = '';
-  if (article) {
-    field = 0;
-    current = Math.max(0,areas.findIndex(a=>a.id===article.area));
+  if (event) {
+    field = event.field || 0;
+    activeId = event.place || '';
+    current = Math.max(0,areas.findIndex(a=>a.id===event.area));
     try { history.replaceState(null,'','#'+areas[current].id) } catch {}
   }
   render();
+  if (event) showDetail();
 }
+function showDetail() {
+  const box = $('#detail').getBoundingClientRect();
+  if (box.top < 0 || box.top > innerHeight * .6) $('#detail').scrollIntoView({block:'start'});
+}
+
 function showTimeline() {
-  const data = [...readings,...entries];
+  const data = moments;
   const [first,last] = yearRange(data,new Date().getFullYear());
   const year = cutoff === null ? last : yearOf(cutoff);
   const range = $('#years');
@@ -41,8 +49,8 @@ function showTimeline() {
   range.max = last;
   range.value = year;
   range.style.setProperty('--pos',100*(year-first)/(last-first)+'%');
-  const isDay = cutoff !== null && cutoff % 10000 !== 1231;
-  const label = isDay ? [year,String(Math.floor(cutoff/100)%100).padStart(2,'0'),String(cutoff%100).padStart(2,'0')].join('.') : String(year);
+  const isDay = milestone !== null;
+  const label = isDay ? data.find(x=>x.key===milestone).date : String(year);
   $('#asof').textContent = label;
   range.setAttribute('aria-valuetext',cutoff === null ? t('全部年份','All years') : t('截至 ','Through ')+label);
   $('#latest').setAttribute('aria-pressed',String(cutoff === null));
@@ -66,31 +74,24 @@ function showTimeline() {
   });
   const events = $('#milestones');
   if (!events.childElementCount) {
-    readings.forEach(r=>{
+    data.forEach(r=>{
       const b=document.createElement('button');
       b.onclick=()=>moveThroughTime(dateCode(r.date),r);
       events.append(b);
     });
   }
   [...events.children].forEach((b,i)=>{
-    const r=readings[i];
-    b.title=tr(r.title);
-    b.ariaLabel=t('回到 ','Go to ')+r.date+' · '+b.title;
-    b.innerHTML='<time>'+r.date+'</time>'+tr(r.short);
+    const r=data[i];
+    b.innerHTML='<time>'+r.date+'</time><span>'+tr(r.title)+'</span>';
     b.classList.toggle('seen',inTime(r,cutoff));
-    b.setAttribute('aria-pressed',String(cutoff===dateCode(r.date)));
+    b.setAttribute('aria-pressed',String(milestone===r.key));
   });
   const shown = data.filter(x=>inTime(x,cutoff)).length;
   const hint=$('#timeHint');
-  hint.textContent = shown===0 ? t('截至 '+year+' 年還沒有紀錄。','No entries through '+year+'.') :
-    cutoff === null ? t('拖曳年份回顧歷程，或點選日期查看當天的進度。','Drag to a year or select a date to revisit a milestone.') :
-    t('截至 '+label+'，累積 '+shown+' 筆文章與紀錄。','Through '+label+' · '+shown+' '+(shown===1?'entry':'entries')+' in total.');
-  const visible=entries.filter(x=>inTime(x,cutoff));
-  areas.forEach((a,i)=>{
-    const refs = i===0 ? readings : (a.refs||[]).map(k=>readings[k]);
-    const hasEvents = refs.some(r=>inTime(r,cutoff))||visible.some(x=>x.area===a.id&&dateCode(x.date));
-    $('#tag'+i).classList.toggle('dated',cutoff!==null&&hasEvents);
-  });
+  hint.textContent = shown===0 ? t('截至 '+year+' 年還沒有列出的大事。','No milestones listed through '+year+'.') :
+    cutoff === null ? t('拖曳年份，或點選一件事，回到上方對應的面向。','Drag to a year, or select a milestone to open the matching part of the map.') :
+    t('截至 '+label+'，一共 '+shown+' 件大事。','Through '+label+' · '+shown+' '+(shown===1?'milestone':'milestones')+'.');
+  areas.forEach((a,i)=>$('#tag'+i).classList.toggle('dated',cutoff!==null&&moments.some(x=>x.area===a.id&&inTime(x,cutoff))));
 }
 function installTimeline(){
   const slider=$('#years');

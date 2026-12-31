@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const english=()=>document.documentElement.lang==='en', t=(z,e)=>english()?e:z, tr=a=>t(...a);
 const svg=n=>glyphs[n]||'', escapeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pointList=$('#points');
-let current=Math.max(0,areas.findIndex(x=>x.id===location.hash.slice(1))), field=0, entries=[], activeId='',hoverId;
+let current=Math.max(0,areas.findIndex(x=>x.id===location.hash.slice(1))), field=0, activeId='',hoverId;
 function preparedCanvas(c,w,h){
  let d=Math.min(3,window.devicePixelRatio||1);c.width=Math.round(w*d);c.height=Math.round(h*d);
  let ctx=c.getContext('2d');ctx.scale(d,d);return ctx
@@ -51,16 +51,15 @@ function buttons(){
  render()
 }
 function articles(refs){
- refs=refs.filter(i=>inTime(readings[i],cutoff));
  if(!refs.length)return '';
  return '<div class="list">'+refs.map(i=>{let item=readings[i];return '<a class="row" href="https://jekyllchung.github.io/articles/'+item.key+'/?lang='+document.documentElement.lang+'">'+svg('BookOpen')+'<span>'+tr(item.title)+'</span><time>'+item.date+'</time></a>'}).join('')+'</div>'}
-function world(box,values,editable=false){
+function world(box){
  box.innerHTML='<canvas aria-hidden="true"></canvas>';const c=box.firstElementChild,ctx=preparedCanvas(c,600,248);
  for(let i=0;i<9300;i++)if(land.charCodeAt(i>>3)&(128>>(i%8))){ctx.beginPath();ctx.fillStyle='#78aab2';ctx.arc(2+i%150*4,2+Math.floor(i/150)*4,1.43,0,Math.PI*2);ctx.fill()}
- values.filter(x=>x.lat!=null&&x.lon!=null).forEach(x=>{
-  let m=document.createElement('button');m.type='button';m.innerHTML=svg('MapPin');m.ariaLabel=x.title||t('標記位置','Pin');m.title=m.ariaLabel;m.style.left=(x.lon+180)/3.6+'%';m.style.top=(85-x.lat)/1.45+'%';m.classList.toggle('chosen',editable||x.id===activeId);
-  if(editable){m.tabIndex=-1;m.setAttribute('aria-hidden','true')}else m.onclick=()=>{activeId=activeId===x.id?'':x.id;render()};
-  box.append(m)
+ const dots=places.flatMap(g=>g.points.map(p=>[g.id,...p])).sort((x,y)=>Number(x[0]===activeId)-Number(y[0]===activeId));
+ dots.forEach(([id,lat,lon,name])=>{
+  const m=document.createElement('i');m.title=tr(name);m.style.left=(lon+180)/3.6+'%';m.style.top=(85-lat)/1.45+'%';
+  m.className=!activeId?'':id===activeId?'chosen':'dim';box.append(m)
  })
 }
 function render(){
@@ -68,24 +67,22 @@ function render(){
  const a=areas[current];areas.forEach((_,i)=>{$('#tag'+i).setAttribute('aria-pressed',String(i===current));$('#pin'+i).classList.toggle('active',i===current)});
  $('#prev').ariaLabel=t('上一項','Previous')+' · '+tr(areas[(current+6)%7].title);$('#next').ariaLabel=t('下一項','Next')+' · '+tr(areas[(current+1)%7].title);
  $('#current').textContent=tr(a.title);$('#emblem').innerHTML=svg(a.icon);
- const datedIntro=a.id==='mind'||a.refs&&!a.note;
- let s=!datedIntro||cutoff===null||(a.refs||[0,1]).every(i=>inTime(readings[i],cutoff))
-  ? '<p class="'+(a.note?'quote':'')+'">'+tr(a.body)+'</p>' : '';
- let records=entries.filter(e=>e.area===a.id&&inTime(e,cutoff)).sort((a,b)=>dateCode(b.date)-dateCode(a.date)||b.date.localeCompare(a.date,'en',{numeric:true}));
- const emptyAtTime='<p class="helper">'+t('這個面向在所選時間還沒有紀錄。','No entries in this area by this date.')+'</p>';
- if(a.note)s+='<p>'+tr(a.note)+'</p>';
+ let s='<p class="lead">'+tr(a.lead)+'</p><p>'+tr(a.body)+'</p>';
+ if(a.facts)s+='<dl class="facts">'+a.facts.map(([n,label])=>'<div><dt>'+tr(label)+'</dt><dd>'+n+'</dd></div>').join('')+'</dl><p class="helper">'+tr(a.factNote)+'</p>';
+ let refs=a.refs||[];
  if(a.id==='mind'){
-  let f=fields[field];s+='<div class="network">'+fields.map((x,i)=>'<button data-field="'+i+'" aria-pressed="'+(field===i)+'"><i>'+svg(x.icon)+'</i>'+tr(x.name)+'</button>').join('')+'</div>';
-  if(f.note&&cutoff===null)s+='<p>'+tr(f.note)+'</p>';else s+=articles(f.refs);
-  records=records.filter(x=>(x.field??0)===field)
-  if(cutoff!==null&&!records.length&&!f.refs.some(i=>inTime(readings[i],cutoff)))s+=emptyAtTime;
- }else if(a.refs){s+=articles(a.refs);if(!s&&!records.length)s=emptyAtTime}
- if(a.id==='world'){s+='<div class="world" id="map"></div>';if(!records.length)s+=cutoff!==null?emptyAtTime:'<p class="helper">'+t('旅行故事將陸續標在這張地圖上。','Travel stories will appear here as they are shared.')+'</p>'}
- if(a.id==='body'&&!records.length)s+='<p class="helper">'+t('目前還沒有公開的運動紀錄。','No training logs have been shared yet.')+'</p>';
+  const f=fields[field];refs=f.refs;
+  s+='<div class="network">'+fields.map((x,i)=>'<button data-field="'+i+'" aria-pressed="'+(field===i)+'"><i>'+svg(x.icon)+'</i>'+tr(x.name)+'</button>').join('')+'</div><p>'+tr(f.note)+'</p>';
+ }
+ if(a.id==='world')s+='<div class="world" id="map"></div><div class="places">'+places.map(p=>'<button data-place="'+p.id+'" aria-pressed="'+(p.id===activeId)+'"><b>'+tr(p.title)+'</b><strong>'+tr(p.where)+'</strong><span>'+tr(p.note)+'</span></button>').join('')+'</div>';
+ const list=articles(refs);
+ if(list)s+='<h3 class="more">'+t('延伸閱讀','Read more')+'</h3>'+list;
  $('#story').innerHTML=s;
- if(a.id==='world'){world($('#map'),records);if(activeId)records.sort((x,y)=>Number(y.id===activeId)-Number(x.id===activeId))}
+ if(a.id==='world'){
+  world($('#map'));
+  all('[data-place]').forEach(b=>b.onclick=()=>{const id=b.dataset.place;activeId=activeId===id?'':id;render();$('[data-place="'+id+'"]').focus({preventScroll:true})});
+ }
  all('[data-field]').forEach((b,i)=>b.onclick=()=>{field=i;render();$('[data-field="'+i+'"]').focus({preventScroll:true})});
- $('#records').innerHTML=records.map(x=>'<article><div class="stamp">'+escapeText(x.date)+'</div><h3>'+escapeText(x.title)+'</h3><p>'+escapeText(x.note)+'</p></article>').join('');
  draw()
 }
 $('#next').onclick=()=>choose((current+1)%7,true);$('#prev').onclick=()=>choose((current+6)%7,true);
