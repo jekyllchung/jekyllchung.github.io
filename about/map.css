@@ -144,3 +144,6 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 .links i{font-style:normal;color:var(--gold);text-align:center}
 .network button{z-index:1}
 .places button:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:1200px){.milestones{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1199px){.milestones{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.milestones button:last-child:nth-child(odd){grid-column:1/-1}}
