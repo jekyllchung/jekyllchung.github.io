@@ -2,7 +2,7 @@
 // ENDPOINT is the Google Apps Script web app that stores them; while it is empty nothing is shown.
 (() => {
   'use strict';
-  const ENDPOINT = window.JR_REACTIONS_ENDPOINT ?? '';
+  const ENDPOINT = window.JR_REACTIONS_ENDPOINT ?? 'https://script.google.com/macros/s/AKfycbwEAxvnvju1HDLXm0_J1lshXqY7vpF4crfQZpceQJRUEgQgC6lsSb7MYZIFppo2o4zx/exec';
   const slug = (location.pathname.match(/^\/articles\/([a-z0-9-]+)\//) || [])[1] || window.JR_REACTIONS_SLUG;
   const footer = document.querySelector('footer');
   if (!ENDPOINT || !slug || !footer) return;
