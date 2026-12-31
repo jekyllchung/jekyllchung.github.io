@@ -22,13 +22,13 @@ function yearRange(data, now) {
 }
 
 let cutoff = null;
-function moveThroughTime(code, article = false) {
+function moveThroughTime(code, article = null) {
   cutoff = code;
   if (areas[current].id === 'world') activeId = '';
   if (article) {
     field = 0;
-    current = 0;
-    try { history.replaceState(null,'','#mind') } catch {}
+    current = Math.max(0,areas.findIndex(a=>a.id===article.area));
+    try { history.replaceState(null,'','#'+areas[current].id) } catch {}
   }
   render();
 }
@@ -68,7 +68,7 @@ function showTimeline() {
   if (!events.childElementCount) {
     readings.forEach(r=>{
       const b=document.createElement('button');
-      b.onclick=()=>moveThroughTime(dateCode(r.date),true);
+      b.onclick=()=>moveThroughTime(dateCode(r.date),r);
       events.append(b);
     });
   }
