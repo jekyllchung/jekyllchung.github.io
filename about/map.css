@@ -131,3 +131,4 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 .say small{display:block;margin-top:5px;font:400 .78rem/1.4 system-ui;opacity:.85}
 }
 @media(max-width:800px){.detail{padding:16px 16px 20px}#story .lead{font-size:1.25rem}}
+@media(min-width:1200px) and (max-width:1340px){.tag[aria-pressed=true]{width:180px;padding:8px 13px 10px}.tag[aria-pressed=true] .say{font-size:.92rem;line-height:1.45}.say small{margin-top:3px}}
