@@ -143,3 +143,4 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 .links b{border-color:var(--gold);color:var(--teal);font-weight:600}
 .links i{font-style:normal;color:var(--gold);text-align:center}
 .network button{z-index:1}
+.places button:last-child:nth-child(odd){grid-column:1/-1}
