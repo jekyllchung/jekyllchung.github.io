@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身體是一座工廠，血液循環是它的公路｜Jekyll Research</title>
+<meta name="description" content="四種身體數字各在看什麼、兩年來怎麼變、可以相信到什麼程度。">
+<link rel="canonical" href="https://jekyllchung.github.io/articles/body-as-a-factory/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="身體是一座工廠，血液循環是它的公路">
+<meta property="og:description" content="四種身體數字各在看什麼、兩年來怎麼變、可以相信到什麼程度。">
+<meta property="og:url" content="https://jekyllchung.github.io/articles/body-as-a-factory/">
+<meta property="og:image" content="https://jekyllchung.github.io/assets/media/body-as-a-factory.webp">
+<style>
+:root{--serif:Georgia,"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif}
+body{--bg:#fff;--ink:#112e38;--sub:#48626b;--accent:#106775;--line:#cfdfe1;--bar:#8fb9bf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.75 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #61bdc9;outline-offset:3px}
+.wrap{max-width:1280px;margin:auto;padding-inline:46px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}
+.brand{font:bold 29px/1 Georgia,serif;letter-spacing:-1px;text-decoration:none}.brand b{color:var(--accent)}
+.top nav{display:flex;gap:24px;font-size:15px}.top nav a{text-decoration:none;color:var(--sub)}.top nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+h1{font:600 clamp(32px,3.3vw,46px)/1.35 var(--serif);letter-spacing:-.03em}
+.eyebrow{font-size:14px!important;font-weight:650;color:var(--accent);margin:0 0 8px!important}
+footer{padding:20px 0 44px;font-size:14px;color:var(--sub)}footer .wrap{border-top:1px solid var(--line);padding-top:20px;margin-top:10px}
+footer .wrap{width:calc(100% - 92px);max-width:1188px;padding-inline:0}footer a{color:var(--accent);font-weight:600;display:inline-block;margin-top:10px}
+html{scroll-padding-top:16px}
+body{--gold:#b9741f}
+main p{max-width:36em}
+.open{background:#ecf6f7}
+.open .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4%;align-items:center;padding-block:34px 0}
+.open h1{line-height:1.3}
+.open p{margin-top:16px;font-size:17px}
+.map{position:relative;height:min(78vh,680px);min-height:520px}
+.map img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg path{fill:none;stroke:var(--gold);stroke-width:1.4}.map svg circle{fill:#f6be60;stroke:#fff;stroke-width:2}
+.call{position:absolute;width:172px;background:#fff;border-radius:14px;padding:9px 14px;text-decoration:none;line-height:1.45;box-shadow:0 4px 14px #0b2a3514}
+.call span{display:block;font-size:14px;color:var(--sub)}.call b{color:var(--accent);font-size:16px}
+.call:hover b{text-decoration:underline;text-underline-offset:4px}
+.c-night{right:0;top:0}.c-road{left:0;top:19%}.c-trip{right:0;top:36%}.c-plant{left:0;top:58%}
+.tally{background:#0b3f4b;color:#fff;padding:34px 0}
+.tally .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6%;align-items:center}
+.tally h2{font:600 clamp(26px,2.4vw,34px)/1.35 var(--serif)}
+.tally dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0}
+.tally dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.tally dt{font-size:15px;color:#c3dde1;line-height:1.5}
+.tally dd{margin:0;font-size:17px;color:#f6cf8b}.tally dd b{font:600 clamp(38px,4.2vw,58px)/1.1 var(--serif);margin-right:6px}
+.part{padding:72px 0}
+.part:nth-of-type(odd){background:#faf6ee}
+.part .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6%;align-items:center}
+.part .say p{margin-top:14px}
+.which{font-weight:650;color:var(--accent)}.which span{font-weight:400;color:var(--sub);margin-left:12px}
+.part h2,.use h2,.end h2{font:600 clamp(26px,2.9vw,38px)/1.35 var(--serif);letter-spacing:-.02em}
+.part h2{margin-top:4px}
+.trust{font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
+.trust b{display:block;color:var(--ink)}
+.part figure+figure{margin-top:30px}
+.part figcaption{text-align:left;min-height:0;font-size:14px;color:var(--sub);margin-bottom:6px}
+.part figure svg{display:block;width:100%;overflow:visible}
+.ref{font-size:12px;vertical-align:super;line-height:1;text-decoration:none;color:var(--accent);padding:4px 3px}
+svg text{fill:var(--sub);font-size:13px;font-family:inherit}svg .v{fill:var(--ink);font-weight:650}
+svg .grid{stroke:var(--line)}svg .hit{fill:transparent}svg .hit:hover,svg .hit:focus{fill:var(--ink);fill-opacity:.06;outline:0}
+.dark{--bg:#0b1434;--ink:#eef1ff;--sub:#b4c0ec;--accent:#a9baff;--line:#2c3a78;--bar:#6f86e0;--gold:#f2c46a;background:var(--bg)!important;color:var(--ink)}
+.use{padding:68px 0;background:#fff}
+.paces{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:22px}
+.paces b{font:600 34px/1.2 var(--serif);color:var(--accent)}.paces h3{font-size:17px;margin-top:6px}.paces p{color:var(--sub);margin-top:4px;font-size:15px}
+.end{background:#106775;color:#fff;padding:60px 0}
+.end .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6%;align-items:center}
+.end p{margin-top:12px}.end .ref{color:#fbe7c4}
+#cradle line{stroke:#bfe0e4}#cradle circle{fill:#fbe7c4}
+.sw{transform-origin:var(--x) 12px}.sw.a{animation:a 2.4s infinite}.sw.b{animation:b 2.4s infinite}
+@keyframes a{0%,50%,100%{transform:rotate(0);animation-timing-function:ease-out}25%{transform:rotate(0)}75%{transform:rotate(32deg);animation-timing-function:ease-in}}
+@keyframes b{0%,50%,100%{transform:rotate(0);animation-timing-function:ease-out}25%{transform:rotate(-32deg);animation-timing-function:ease-in}75%{transform:rotate(0)}}
+.refs{padding:44px 0 20px;font-size:15px}.refs h2{font-size:20px}.refs ol{padding-left:1.6em;margin:10px 0 0;color:var(--sub)}.refs a{color:var(--accent)}
+.refs li{padding-block:3px}.refs li:target{background:#fbe7c4}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#112e38;color:#fff;font-size:14px;padding:6px 12px;border-radius:9px;transform:translate(-50%,-130%);white-space:nowrap}
+@media(max-width:900px){.tally .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.tally dl{gap:20px 24px}.open .wrap,.part .wrap,.end .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.part{padding:50px 0}.paces{grid-template-columns:1fr 1fr}.map{height:560px}}
+@media(max-width:600px){.tally dl{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.call{width:138px;padding:7px 10px}.call span{font-size:13px}.call b{font-size:14px;display:block;line-height:1.35}.map{height:540px}.map img{height:88%;top:6%}.paces{grid-template-columns:minmax(0,1fr);gap:20px}}
+h1,h2{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}p{text-wrap:pretty}
+@media(max-width:800px){.wrap{padding-inline:20px}.top .wrap{min-height:62px}.brand{font-size:23px}.top nav{gap:14px;font-size:14px}footer .wrap{width:calc(100% - 40px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw{animation:none!important}}
+@media print{*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Jekyll <b>Research</b></a>
+  <nav aria-label="網站選單"><a href="/">首頁</a><a href="/#topics">主題</a><a href="/#articles">文章</a><a href="/about/">關於我</a></nav>
+</div></header>
+<main>
+<section class="open"><div class="wrap">
+  <div class="say">
+    <p class="eyebrow">健身與生活｜2026.12.31</p>
+    <h1>身體是一座工廠，血液循環是它的公路</h1>
+    <p>我原本是不運動的上班族，坐一整天，每天腰酸背痛。當時的想法很簡單：循環不好，動起來應該會改善。</p>
+    <p>公路把氧氣和養分送進工廠，再把二氧化碳和廢物運走。工廠會縮小，公路會變窄，這是老化的一部分。運動同時在擴廠和拓路，而下面四種數字，各看其中一件事。</p>
+  </div>
+  <div class="map">
+    <img src="/assets/media/walking-figure.webp" width="544" height="1229" alt="往前走的人，身體裡是山林和星空">
+    <svg id="leads" aria-hidden="true"></svg>
+    <a class="call c-road" href="#road"><span>公路一次能運多少</span><b>最大攝氧量</b></a>
+    <a class="call c-trip" href="#trip"><span>平常要出幾趟車</span><b>安靜心率、最低心率</b></a>
+    <a class="call c-plant" href="#plant"><span>工廠有多大</span><b>肌肉和體脂</b></a>
+    <a class="call c-night" href="#night"><span>夜間保養順不順</span><b>睡眠心率、深睡</b></a>
+  </div>
+</div></section>
+
+<div class="tally"><div class="wrap">
+  <h2 id="tallyTitle">連續運動兩年</h2>
+  <dl id="tally"></dl>
+</div></div>
+
+<section class="part" id="plant"><div class="wrap">
+  <div class="say">
+    <p class="which">工廠有多大<span>InBody</span></p>
+    <h2>體重只少 1 公斤，身體卻換了一副</h2>
+    <p id="plantText"></p>
+    <p>一項 6,421 人的研究發現，依體型校正之後，每天消耗的能量在 20 到 60 歲之間大致持平，過了 60 歲才往下掉。<a class="ref" href="#r1">1</a> 工廠多大，比年齡更能決定用掉多少能量，所以守住肌肉就是守住工廠。</p>
+    <p class="trust"><b>可信度：看長期可以</b>兩次測量換過機型，一兩公斤以內的差別不必在意。最好的一次是 2025 年 2 月，之後肌肉守住了，體脂率則回升了一些。</p>
+  </div>
+  <figure><figcaption>身體的重量由什麼組成，單位為公斤</figcaption><div id="cBody"></div></figure>
+</div></section>
+
+<section class="part" id="road"><div class="wrap">
+  <div class="say">
+    <p class="which">公路一次能運多少<span>最大攝氧量</span></p>
+    <h2>同樣的課，最高心率這一年慢慢變低</h2>
+    <p>最大攝氧量是全力運動時，身體每分鐘能用掉多少氧氣。它比體重更能看出健康：體重正常但體能差的人，死亡風險是體重正常且體能好的人的 1.9 倍左右。<a class="ref" href="#r2">2</a></p>
+    <p id="roadText"></p>
+    <p class="trust"><b>可信度：單一數字不可靠</b>手環是用跑步的速度和心率去推算，誤差可以到上下 10。<a class="ref" href="#r3">3</a> 我只有五次戶外跑步的估計，還不能說進步或退步。課堂心率比較穩，但變低也可能只是那天沒那麼拚，而且飛輪課沒有跟著下降。</p>
+  </div>
+  <div>
+    <figure><figcaption>踏步類課程的最高心率，每季的中位數，單位為下／分</figcaption><div id="cStep"></div></figure>
+    <figure><figcaption>手環估的最大攝氧量，直線是誤差範圍，底色是美國 40 多歲男性的中間一半<a class="ref" href="#r4">4</a></figcaption><div id="cVo2"></div></figure>
+  </div>
+</div></section>
+
+<section class="part" id="trip"><div class="wrap">
+  <div class="say">
+    <p class="which">平常要出幾趟車<span>安靜心率、最低心率</span></p>
+    <h2>每日最低心率穩穩往下，安靜心率要打折看</h2>
+    <p>心臟每跳一次送出的血越多，休息時需要跳的次數就越少，像一台車載得多，就不必跑那麼多趟。整理 191 項研究的分析顯示，規律運動平均讓安靜心率少 3 下左右，效果最明確的是耐力運動和瑜珈。<a class="ref" href="#r5">5</a></p>
+    <p id="tripText"></p>
+    <p class="trust"><b>可信度：同一種量法之內才能比</b>安靜心率每多 10 下，死亡風險高約 9%，<a class="ref" href="#r6">6</a> 但這是人群的統計，不能拿來算個人的壽命。</p>
+  </div>
+  <figure><figcaption>每月平均，單位為下／分，縱軸不從 0 開始</figcaption><div id="cRest"></div></figure>
+</div></section>
+
+<section class="part dark" id="night"><div class="wrap">
+  <div class="say">
+    <p class="which">夜間保養順不順<span>睡眠心率、深睡比例</span></p>
+    <h2>平常很穩的睡眠心率，一跳就看得出來</h2>
+    <p id="nightText"></p>
+    <p>研究發現，生病的時候，睡眠中的心率通常會上升，體溫每升高 1 度，心率大約快 8.5 下。<a class="ref" href="#r7">7</a></p>
+    <p class="trust"><b>可信度：睡眠心率高，深睡比例低</b>2026 年 1 月開啟進階監測時，睡眠心率沒有跟著跳動，深睡比例卻從 24% 變成 34%。健康的人在睡眠實驗室量到的深睡，年輕時約 21%，60 歲以上約 15%，<a class="ref" href="#r8">8</a> 而且前代的小米手環也會高估深睡。<a class="ref" href="#r9">9</a> 所以我不拿深睡比例和別人比，只看自己有沒有突然改變。</p>
+  </div>
+  <div>
+    <figure><figcaption>2026 年 2 月以後，每個睡眠心率各有幾晚，單位為下／分</figcaption><div id="cSpread"></div></figure>
+    <figure><figcaption>睡眠心率的每月平均，單位為下／分，縱軸不從 0 開始。空白的月份可用的紀錄不夠，所以不算</figcaption><div id="cSleep"></div></figure>
+  </div>
+</div></section>
+
+<section class="use"><div class="wrap">
+  <h2>四種數字，用不同的速度看</h2>
+  <div class="paces">
+    <div><b>每天</b><h3>睡眠心率</h3><p>比自己平常高出 5 下以上，先想想是不是累了或快生病了，當天的課放輕鬆。</p></div>
+    <div><b>每月</b><h3>安靜心率、最低心率</h3><p>看平均往哪裡走，一天的高低不必理會。</p></div>
+    <div><b>每季</b><h3>最大攝氧量</h3><p>用同一條路線、差不多的速度跑，才比得出來。</p></div>
+    <div><b>每半年</b><h3>InBody</h3><p>看肌肉有沒有守住，體重只當參考。</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <svg id="cradle" viewBox="0 0 300 130" role="img" aria-label="牛頓擺：第一顆球推動之後，另一端的球跟著擺起"></svg>
+  <div><h2>打破慣性，然後一直做下去</h2><p id="endText"></p><p>這四種數字都沒有量到我當初的腰酸背痛。不過運動對慢性下背痛的證據不少：整理 249 項試驗的分析發現，滿分 100 的疼痛分數，運動的人平均比沒有治療的人低約 15 分。<a class="ref" href="#r10">10</a></p></div>
+</div></section>
+
+<section class="refs"><div class="wrap">
+  <h2>參考文獻</h2>
+  <ol>
+    <li id="r1"><a href="https://doi.org/10.1126/science.abe5017">Pontzer 2021</a>，Science，人一生的每日能量消耗</li>
+    <li id="r2"><a href="https://doi.org/10.1136/bjsports-2024-108748">Weeldreyer 2024</a>，Br J Sports Med，心肺體能、BMI 與死亡率</li>
+    <li id="r3"><a href="https://doi.org/10.1007/s40279-021-01639-y">Molina-Garcia 2022</a>，Sports Med，穿戴裝置估算最大攝氧量的準確度。這篇在 2026 年有一則更正，內容還沒讀到</li>
+    <li id="r4"><a href="https://doi.org/10.1016/j.mayocp.2015.07.026">Kaminsky 2015</a>，Mayo Clin Proc，美國成人的最大攝氧量參考值。2022 年的新版整體低 1.5 到 4.6</li>
+    <li id="r5"><a href="https://doi.org/10.3390/jcm7120503">Reimers 2018</a>，J Clin Med，運動對安靜心率的影響</li>
+    <li id="r6"><a href="https://doi.org/10.1503/cmaj.150535">Zhang 2016</a>，CMAJ，安靜心率與死亡率</li>
+    <li id="r7"><a href="https://doi.org/10.1038/s41746-020-00363-7">Natarajan 2020</a>，npj Digit Med，用穿戴裝置觀察新冠病人的生理變化</li>
+    <li id="r8"><a href="https://doi.org/10.5665/sleep.4730">Mitterling 2015</a>，Sleep，100 位健康成人的睡眠檢查</li>
+    <li id="r9"><a href="https://doi.org/10.2196/42073">Concheiro-Moscoso 2023</a>，J Med Internet Res，小米手環 5 和睡眠檢查的比較，和我戴的不是同一代</li>
+    <li id="r10"><a href="https://doi.org/10.1002/14651858.CD009790.pub2">Hayden 2021</a>，Cochrane，運動治療慢性下背痛（只讀了摘要）</li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="wrap">數據來自小米手環與 InBody，算到 2026 年 12 月 25 日。手環和體組成計都是估算，不能當作醫療判斷的依據。<br><a href="/#articles">← 回到文章列表</a></div></footer>
+<div id="tip" role="status" hidden></div>
+<script>
+"use strict";
+{
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg", NEW = "2026-02";   // 開啟進階監測後的第一個完整月份
+const num = (v, d = 0) => v.toFixed(d);
+const make = (tag, at, parent, text) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in at) n.setAttribute(k, at[k]);
+  if (text != null) n.textContent = text;
+  parent?.append(n);
+  return n;
+};
+const month = k => `${k.slice(0, 4)} 年 ${+k.slice(5)} 月`;
+const season = k => `${k.slice(2, 4)} 年第 ${k.slice(6)} 季`;
+const tip = $("tip");
+const hint = (node, text) => {
+  node.setAttribute("tabindex", 0);
+  node.setAttribute("role", "img");
+  node.setAttribute("aria-label", text);
+  const show = () => { const r = node.getBoundingClientRect(); tip.textContent = text; tip.hidden = false;
+    const half = tip.offsetWidth / 2 + 8; tip.style.left = `${Math.min(innerWidth - half, Math.max(half, r.x + r.width / 2))}px`; tip.style.top = `${Math.max(50, r.y)}px`; };
+  for (const e of ["pointerenter", "focus"]) node.addEventListener(e, show);
+  for (const e of ["pointerleave", "blur"]) node.addEventListener(e, () => { tip.hidden = true; });
+};
+const frame = (id, height) => {
+  const box = $(id), width = box.clientWidth;
+  box.replaceChildren();
+  return [make("svg", {viewBox: `0 0 ${width} ${height}`, height}, box), width];
+};
+
+// 折線：lines 是 [{key, name, color, digits}]，mark 之前之後不連線
+function line(id, rows, lines, {height = 250, ticks, label, mark, say}) {
+  const [s, w] = frame(id, height), l = 34, r = 74, t = 14, b = 26, W = w - l - r, H = height - t - b;
+  const lo = ticks[0], hi = ticks.at(-1), step = W / (rows.length - 1);
+  const X = i => l + step * i, Y = v => t + H * (1 - (v - lo) / (hi - lo));
+  for (const v of ticks) { make("line", {class: "grid", x1: l, x2: l + W, y1: Y(v), y2: Y(v)}, s); make("text", {x: l - 8, y: Y(v) + 4, "text-anchor": "end"}, s, v); }
+  const cut = mark ? rows.findIndex(q => q.k === mark) : -1;
+  if (cut > 0) {
+    const x = X(cut - .5);
+    make("line", {x1: x, x2: x, y1: t, y2: t + H, stroke: "var(--sub)", "stroke-dasharray": "3 4"}, s);
+    make("text", {x: x - 6, y: t + 10, "text-anchor": "end"}, s, "開啟進階監測");
+  }
+  rows.forEach((q, i) => { const text = label(q, i, w); if (text) make("text", {x: X(i), y: height - 5, "text-anchor": "middle"}, s, text); });
+  const ends = lines.map(c => Y(rows.at(-1)[c.key]));
+  lines.forEach((c, n) => {
+    let d = "", pen = false;
+    rows.forEach((q, i) => { const v = q[c.key]; if (v == null) { pen = false; return; } d += `${pen && i !== cut ? "L" : "M"}${X(i)},${Y(v)}`; pen = true; });
+    make("path", {d, fill: "none", stroke: c.color, "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round"}, s);
+    make("circle", {cx: X(rows.length - 1), cy: ends[n], r: 4.5, fill: c.color}, s);
+    make("text", {class: "v", x: X(rows.length - 1) + 10, y: ends[n] + 5}, s, `${c.name} ${num(rows.at(-1)[c.key], c.digits)}`.trim());
+  });
+  rows.forEach((q, i) => { if (lines.some(c => q[c.key] != null)) hint(make("rect", {class: "hit", x: X(i) - step / 2, y: t, width: step, height: H}, s), say(q)); });
+}
+const byYear = (q, i, w) => { const m = +q.k.slice(5); return m === 1 ? q.k.slice(0, 4) : (w > 420 ? m % 3 === 1 : m === 7) ? `${m} 月` : ""; };
+
+function body(records) {
+  const [s, w] = frame("cBody", 260), first = records[0], last = records.at(-1), scale = (w - 4) / 62;
+  [first, last].forEach((q, n) => {
+    const y = 24 + n * 118, fat = q.weight * q.fat / 100, parts = [["骨骼肌", q.muscle, "#106775", "#fff"], ["脂肪", fat, "#eab968", "#112e38"], ["骨骼、水分和器官", q.weight - q.muscle - fat, "#d9e4e5", "#112e38"]];
+    make("text", {x: 0, y: y - 7}, s, `${month(q.date.slice(0, 7))}，體重 ${num(q.weight, 1)}`);
+    let x = 0;
+    for (const [name, v, fill, ink] of parts) {
+      const width = v * scale - 2;
+      make("rect", {x, y, width, height: 62, rx: 3, fill}, s);
+      make("text", {x: x + 10, y: y + 26, style: `fill:${ink}`}, s, w < 430 && name.length > 4 ? "其他" : name);
+      make("text", {x: x + 10, y: y + 49, style: `fill:${ink};font-size:20px;font-weight:650`}, s, num(v, 1));
+      hint(make("rect", {class: "hit", x, y, width, height: 62}, s), `${name} ${num(v, 1)} 公斤`);
+      x += v * scale;
+    }
+  });
+  make("text", {x: 0, y: 236}, s, "脂肪由體重乘以體脂率算出");
+  const fat = q => q.weight * q.fat / 100;
+  $("plantText").textContent = `從 ${month(first.date.slice(0, 7))}到 ${month(last.date.slice(0, 7))}，骨骼肌多了 ${num(last.muscle - first.muscle, 1)} 公斤，脂肪少了 ${num(fat(first) - fat(last), 1)} 公斤，內臟脂肪從 ${first.visceral} 級降到 ${last.visceral} 級。體重計只會告訴我少了 ${num(first.weight - last.weight, 1)} 公斤，真正的改變它看不到。`;
+}
+
+// 誤差 ±9.8 出自 Molina-Garcia 2022；參考值 31.9、37.8、45.0 出自 Kaminsky 2015
+function vo2(rows) {
+  const [s, w] = frame("cVo2", 230), l = 34, H = 180, t = 10, W = w - l - 8, Y = v => t + H * (1 - (v - 20) / 40), X = i => l + W * (i + .5) / rows.length;
+  make("rect", {x: l, y: Y(45), width: W, height: Y(31.9) - Y(45), fill: "#d5e8ea"}, s);
+  for (const v of [20, 30, 40, 50, 60]) { make("line", {class: "grid", x1: l, x2: l + W, y1: Y(v), y2: Y(v)}, s); make("text", {x: l - 8, y: Y(v) + 4, "text-anchor": "end"}, s, v); }
+  rows.forEach(([k, v], i) => {
+    make("line", {x1: X(i), x2: X(i), y1: Y(v - 9.8), y2: Y(v + 9.8), stroke: "var(--gold)", "stroke-width": 2}, s);
+    make("circle", {cx: X(i), cy: Y(v), r: 6, fill: "var(--gold)"}, s);
+    make("text", {class: "v", x: X(i) + 11, y: Y(v) + 5}, s, v);
+    make("text", {x: X(i), y: 222, "text-anchor": "middle"}, s, `${k.slice(2, 4)}/${+k.slice(5)}`);
+    hint(make("rect", {class: "hit", x: X(i) - 26, y: t, width: 52, height: H}, s), `${month(k)}，估計 ${v}，可能在 ${num(v - 9.8)} 到 ${num(v + 9.8)} 之間`);
+  });
+}
+
+function spread(rows) {
+  const all = new Map(rows), lo = rows[0][0], hi = rows.at(-1)[0], [s, w] = frame("cSpread", 220), H = 165, t = 20, band = w / (hi - lo + 1), top = Math.max(...all.values());
+  for (let v = lo; v <= hi; v++) {
+    const n = all.get(v) || 0, x = band * (v - lo), h = Math.max(n ? 4 : 0, H * n / top);
+    make("rect", {x: x + 1, y: t + H - h, width: band - 2, height: h, rx: Math.min(3, h / 2), fill: v >= 60 ? "var(--gold)" : "var(--bar)"}, s);
+    if (v % 5 === 0) make("text", {x: x + band / 2, y: 206, "text-anchor": "middle"}, s, v);
+    if (n) hint(make("rect", {class: "hit", x, y: t, width: band, height: H}, s), `${v} 下，${n} 晚`);
+  }
+  make("line", {class: "grid", x1: 0, x2: w, y1: t + H, y2: t + H}, s);
+  const total = rows.reduce((a, [, n]) => a + n, 0), usual = rows.reduce((a, [v, n]) => a + (v >= 50 && v <= 57 ? n : 0), 0);
+  return {total, share: 100 * usual / total};
+}
+
+// 人物圖上的四個位置，單位是圖片寬高的比例
+const SPOTS = {"c-night": [.44, .035], "c-road": [.47, .27], "c-trip": [.58, .3], "c-plant": [.42, .62]};
+function leads() {
+  const map = document.querySelector(".map"), svg = $("leads"), img = map.querySelector("img"), box = map.getBoundingClientRect(), p = img.getBoundingClientRect();
+  svg.replaceChildren();
+  for (const [cls, [fx, fy]] of Object.entries(SPOTS)) {
+    const c = map.querySelector(`.${cls}`).getBoundingClientRect(), left = c.x < p.x + p.width / 2 && cls !== "c-night" && cls !== "c-trip";
+    const x1 = (left ? c.right : c.left) - box.x, y1 = c.y + c.height / 2 - box.y, x2 = p.x + p.width * fx - box.x, y2 = p.y + p.height * fy - box.y;
+    make("path", {d: `M${x1},${y1}L${x2},${y2}`}, svg);
+    make("circle", {cx: x2, cy: y2, r: 6}, svg);
+  }
+}
+
+function cradle() {
+  const s = $("cradle"), n = 5, r = 13;
+  make("line", {x1: 60, x2: 240, y1: 12, y2: 12, "stroke-width": 4, "stroke-linecap": "round"}, s);
+  for (let i = 0; i < n; i++) {
+    const x = 150 + (i - 2) * 2 * r, g = make("g", {class: `sw ${i === 0 ? "a" : i === n - 1 ? "b" : ""}`, style: `--x:${x}px`}, s);
+    make("line", {x1: x, x2: x, y1: 12, y2: 95}, g);
+    make("circle", {cx: x, cy: 100, r: r - .5}, g);
+  }
+}
+
+{
+  const d = {"through":"2026-12-25","months":[{"k":"2025-01","low":53.8,"rest":59.1,"sleep":57.5,"deep":22.6},{"k":"2025-02","low":52.8,"rest":57.8,"sleep":57.1,"deep":24.2},{"k":"2025-03","low":51.5,"rest":57.5,"sleep":56.2,"deep":24.2},{"k":"2025-04","low":54.3,"rest":60.5,"sleep":null,"deep":null},{"k":"2025-05","low":51.3,"rest":58.5,"sleep":null,"deep":null},{"k":"2025-06","low":51.3,"rest":56.9,"sleep":null,"deep":null},{"k":"2025-07","low":49.6,"rest":55.9,"sleep":null,"deep":null},{"k":"2025-08","low":49.6,"rest":57.8,"sleep":null,"deep":null},{"k":"2025-09","low":50.0,"rest":56.7,"sleep":null,"deep":null},{"k":"2025-10","low":51.5,"rest":60.0,"sleep":null,"deep":null},{"k":"2025-11","low":49.2,"rest":56.9,"sleep":54.0,"deep":23.9},{"k":"2025-12","low":49.0,"rest":55.7,"sleep":54.2,"deep":23.6},{"k":"2026-01","low":49.5,"rest":58.4,"sleep":55.5,"deep":26.1},{"k":"2026-02","low":47.1,"rest":53.0,"sleep":54.6,"deep":34.2},{"k":"2026-03","low":47.4,"rest":54.5,"sleep":55.0,"deep":35.4},{"k":"2026-04","low":46.1,"rest":54.4,"sleep":53.8,"deep":35.1},{"k":"2026-05","low":46.5,"rest":55.0,"sleep":54.6,"deep":33.8},{"k":"2026-06","low":45.5,"rest":52.2,"sleep":52.8,"deep":35.0},{"k":"2026-07","low":45.6,"rest":52.2,"sleep":53.2,"deep":34.5},{"k":"2026-08","low":44.8,"rest":52.6,"sleep":51.9,"deep":36.0},{"k":"2026-09","low":45.6,"rest":51.4,"sleep":53.0,"deep":34.7},{"k":"2026-10","low":46.0,"rest":51.4,"sleep":53.6,"deep":35.2},{"k":"2026-11","low":45.9,"rest":53.9,"sleep":53.6,"deep":33.0},{"k":"2026-12","low":45.6,"rest":52.2,"sleep":53.0,"deep":33.6}],"steps":[{"k":"2025-Q1","n":12,"peak":147.5,"avg":118.0},{"k":"2025-Q2","n":10,"peak":158.5,"avg":125.9},{"k":"2025-Q3","n":24,"peak":159.0,"avg":126.8},{"k":"2025-Q4","n":43,"peak":157,"avg":123.0},{"k":"2026-Q1","n":31,"peak":152,"avg":122.8},{"k":"2026-Q2","n":20,"peak":155.5,"avg":121.8},{"k":"2026-Q3","n":26,"peak":149.0,"avg":120.3},{"k":"2026-Q4","n":37,"peak":145,"avg":119.4}],"vo2":[["2025-03",41],["2026-02",38],["2026-05",44],["2026-06",48],["2026-09",43]],"spread":[[50,13],[51,31],[52,58],[53,70],[54,50],[55,34],[56,18],[57,15],[58,9],[59,5],[60,1],[64,1],[71,1]],"tally":{"weeks":104,"days":648,"off":4,"hours":729},"sessions":786,"fewest":19};
+  const records = [{"date":"2024-05-03","weight":60.3,"muscle":24,"fat":25.4,"visceral":6},{"date":"2026-12-25","weight":59.2,"muscle":26.6,"fat":18.8,"visceral":4}];
+  const M = d.months, avg = (key, from, to) => { const v = M.filter(m => m.k >= from && m.k <= to && m[key] != null).map(m => m[key]); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const last3 = M.at(-3).k, end = M.at(-1).k;
+  const draw = () => {
+    body(records);
+    line("cStep", d.steps, [{key: "peak", name: "", color: "var(--accent)", digits: 0}], {height: 210, ticks: [140, 150, 160], label: (q, i, w) => w < 420 && i % 2 ? "" : `${q.k.slice(2, 4)}Q${q.k.slice(6)}`, say: q => `${season(q.k)}，${num(q.peak)}（${q.n} 堂課）`});
+    vo2(d.vo2);
+    line("cRest", M, [{key: "rest", name: "安靜", color: "var(--accent)", digits: 0}, {key: "low", name: "最低", color: "var(--gold)", digits: 0}], {height: 300, ticks: [40, 45, 50, 55, 60, 65], label: byYear, mark: NEW, say: q => `${month(q.k)}，安靜 ${num(q.rest, 1)}，最低 ${num(q.low, 1)}`});
+    const sp = spread(d.spread);
+    line("cSleep", M, [{key: "sleep", name: "", color: "var(--bar)", digits: 0}], {height: 200, ticks: [50, 55, 60], label: byYear, say: q => `${month(q.k)}，${num(q.sleep, 1)}`});
+    $("nightText").textContent = `睡著之後沒有工作、沒有咖啡，也沒有運動，心率最能反映身體自己的狀態。${sp.total} 晚裡，有 ${num(sp.share)}% 落在 50 到 57 下，所以一旦跳出這個範圍就很明顯。長期來看，每月平均也從 2025 年初的 ${num(avg("sleep", "2025-01", "2025-03"))} 下，降到最近三個月的 ${num(avg("sleep", last3, end))} 下。`;
+    leads();
+  };
+  const S = d.steps, high = S.reduce((a, b) => b.peak > a.peak ? b : a);
+  $("roadText").textContent = `手環上的最大攝氧量只有五筆，我更相信自己的課表：上同一類踏步課程，最高心率的中位數從 ${season(high.k)}的 ${num(high.peak)} 下，降到 ${season(S.at(-1).k)}的 ${num(S.at(-1).peak)} 下。2025 年第 1 季只有 ${S[0].n} 堂課，心率也不高，所以要看的是後面這段。做差不多的事，心臟不必跳那麼快，通常代表公路變寬了。`;
+  $("tripText").textContent = `我的安靜心率看起來從 ${num(avg("rest", "2025-01", "2025-03"))} 下降到 ${num(avg("rest", last3, end))} 下，但其中約 4 下，是 2026 年 1 月下旬一週之內突然掉的。那時我開啟了手環的進階監測，量得比以前密集，所以這 4 下不能算成進步。每日最低心率比較平順：2025 年從 ${num(avg("low", "2025-01", "2025-03"))} 降到 ${num(avg("low", "2025-10", "2025-12"))}，那之後又從 ${num(avg("low", "2026-02", "2026-04"))} 降到 ${num(avg("low", last3, end))}。`;
+  const t = d.tally;
+  $("tallyTitle").textContent = `連續運動${M.length >= 24 ? ["兩", "三", "四", "五"][Math.floor(M.length / 12) - 2] + "年" : ` ${M.length} 個月`}`;
+  for (const [value, unit, text] of [[d.sessions, "次", "2025 年 1 月起的次數"], [t.weeks, "週", "沒有一週中斷"], [t.days, "天", `有運動，最近一年只休息 ${t.off} 天`], [t.hours, "小時", "全部的運動時間"]]) {
+    const box = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd"), b = document.createElement("b");
+    dt.textContent = text; b.textContent = value; dd.append(b, unit); box.append(dt, dd); $("tally").append(box);
+  }
+  $("endText").textContent = `這 ${M.length} 個月裡，運動最少的一個月也有 ${d.fewest} 次。數字會起伏，量法會改，但運動這件事沒有停過。`;
+  cradle();
+  draw();
+  $(location.hash.slice(1))?.scrollIntoView();   // 圖表畫好之後版面才定下來
+  document.querySelector(".map img").addEventListener("load", leads);
+  let w = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; draw(); } });
+}
+}
+</script>
+</body>
+</html>
