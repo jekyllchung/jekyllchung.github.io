@@ -110,4 +110,4 @@ const road=()=>{const b=rd.getBoundingClientRect(),c=[...rd.querySelectorAll('.i
 let d='M'+c[0];if(innerWidth<=760)d+='V'+c[11][1];else for(let i=1;i<12;i++){const[x,y]=c[i],p=c[i-1];if(i%3)d+='H'+x;else{const s=i%2?1:-1,e=x+s*127,r=46;d+=`H${e-s*r}Q${e} ${p[1]} ${e} ${p[1]+r}V${y-r}Q${e} ${y} ${e-s*r} ${y}H${x}`}}
 rs.innerHTML=`<path d="${d}" fill="none" stroke="#c9dcdc" stroke-width="16" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="9 9"/>`;if(innerWidth>760)for(let i=1;i<12;i++)if(i%3){const x=(c[i][0]+c[i-1][0])/2,y=c[i][1],s=c[i][0]>c[i-1][0]?1:-1;rs.innerHTML+=`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#c9dcdc" stroke-width="3"/><path d="M${x-3*s} ${y-6}l${7*s} 6l${-7*s} 6" fill="none" stroke="#126e77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}};
 new ResizeObserver(road).observe(rd);road();
-}</script><script src="/assets/reactions.js" defer></script></body></html>
+}</script><script src="/assets/reactions.js" defer></script><script src="/assets/visits.js" defer></script></body></html>
