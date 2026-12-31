@@ -441,4 +441,4 @@ box();redo();draw();new ResizeObserver(()=>{if(box()){redo();draw()}}).observe($
 new IntersectionObserver(e=>{const v=e.at(-1).intersectionRatio;if(v>=.45&&!seen){seen=true;pick('ok')}else if(v===0&&play){play=false;draw()}},{threshold:[0,.45]}).observe($('game'));
 window.__game=(m,x)=>{seen=true;cancelAnimationFrame(raf);play=false;if(m!==mode){mode=m;redo()}t=x;draw();return minD};
 }</script>
-<script src="/assets/reactions.js" defer></script></body></html>
+<script src="/assets/reactions.js" defer></script><script src="/assets/visits.js" defer></script></body></html>
