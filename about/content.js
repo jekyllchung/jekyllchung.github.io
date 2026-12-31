@@ -13,23 +13,26 @@ const places=[
  {id:'cleveland',lat:41.5,lon:-81.7,title:['克里夫蘭','Cleveland'],note:['讀博士班時，到美國做交換研究。','Exchange research in the US during my PhD.']},
  {id:'boston',lat:42.4,lon:-71.1,title:['波士頓','Boston'],note:['以交換學者的身分，再到美國做研究。','Back in the US as a visiting scholar.']},
  {id:'valley',lat:37.4,lon:-122.1,title:['矽谷','Silicon Valley'],note:['從研究室走出來，學習怎麼把技術變成生意。','Out of the lab, learning how technology becomes a business.']},
+ {id:'benelux',lat:50.9,lon:4.7,title:['荷蘭與比利時','The Netherlands and Belgium'],note:['2017 年跟著台灣商貿團，到荷蘭、比利時和 IMEC 進行創業商貿活動。','With a Taiwanese trade mission in 2017, for startup and business meetings, including at IMEC.']},
  {id:'fgs',lat:22.8,lon:120.4,title:['佛光山','Fo Guang Shan'],note:['2026 年 5 月主講 AI，把生成式 AI 和唯識學放在一起談。','A talk on AI in May 2026, pairing generative AI with Yogacara Buddhist thought.']}
 ];
-// Life milestones that are not essays. area is where the timeline takes the reader.
+// The timeline lists major life events only; essays stay in the areas' refs.
+// area (with an optional field index or place id) is where a click takes the reader.
 const moments=[
+ {key:'phd',date:'2008',area:'mind',field:1,title:['取得電機博士，研究薄膜與聲波元件','PhD in electrical engineering, on thin films and acoustic devices']},
+ {key:'benelux',date:'2017',area:'world',place:'benelux',title:['隨台灣商貿團到荷蘭、比利時','Joined a Taiwanese trade mission to the Netherlands and Belgium']},
+ {key:'industry',date:'2018',area:'mind',field:1,title:['從研究室走進半導體產業','Moved from the lab into the semiconductor industry']},
+ {key:'production',date:'2019',area:'mind',field:1,title:['帶領事業團隊，把產品做到量產','Led a business team and took products into mass production']},
  {key:'restart',date:'2024.11',area:'heart',title:['公司解散，重新出發','My company closed, and I started over']},
- {key:'talks-2025',date:'2025',area:'voice',title:['聽 24 場演講，每場都舉手','24 talks, a raised hand at each']},
- {key:'workflow',date:'2026.01',area:'hands',title:['把 AI 串成一條工作流程','Linked AI tools into one workflow']},
- {key:'fgs-talk',date:'2026.05',area:'world',place:'fgs',title:['到佛光山講 AI','Spoke on AI at Fo Guang Shan']},
- {key:'on-stage',date:'2026.10',area:'voice',title:['在台上向台積電共同營運長提問','Questioned TSMC’s co-COO on stage']}
+ {key:'with-ai',date:'2026.12',area:'hands',title:['和 AI 一起做了 15 個專案，三個網站上線','Fifteen projects built with AI, three websites launched']}
 ];
 const readings=[
- {key:'ai-operates-computers',date:'2026.12.17',short:['AI 操作電腦','AI agents'],title:['當 AI 開始使用電腦，鍵盤與滑鼠還重要嗎？','When AI Operates Computers, Do We Still Need Keyboards and Mice?']},
- {key:'cpu-gpu-kitchen',date:'2026.12.18',short:['CPU 與 GPU','CPU & GPU'],title:['CPU 是主廚，GPU 是萬鍋廚房','CPU: The Head Chef. GPU: The Thousand-Stove Kitchen.']},
- {key:'ai-coordinator',date:'2026.12.22',area:'hands',short:['AI 大總管','AI coordinator'],title:['當眾多AI Agents開始工作，需要一個Coordinator儀表板來管理','How I Use a Coordinator Dashboard to Manage Multiple AI Agents']},
- {key:'ai-turbulence-taiwan-stocks',date:'2026.12.30',area:'eye',short:['AI 亂流與台股','AI & Taiwan stocks'],title:['2026年末 AI亂流與台灣股市震盪分析','AI Turbulence and Taiwan’s Stock Market Swings in Late 2026']},
- {key:'body-as-a-factory',date:'2026.12.31',area:'body',short:['身體工廠','Body as a factory'],title:['身體是一座工廠，血液循環是它的公路','The Body Is a Factory, and Circulation Is Its Highway']},
- {key:'2026-year-in-review',date:'2026.12.31',area:'heart',short:['2026 年度回顧','2026 in review'],title:['2026，我和 AI 都走出了對話框','2026: AI and I Both Stepped Out of the Chat Box']}
+ {key:'ai-operates-computers',date:'2026.12.17',title:['當 AI 開始使用電腦，鍵盤與滑鼠還重要嗎？','When AI Operates Computers, Do We Still Need Keyboards and Mice?']},
+ {key:'cpu-gpu-kitchen',date:'2026.12.18',title:['CPU 是主廚，GPU 是萬鍋廚房','CPU: The Head Chef. GPU: The Thousand-Stove Kitchen.']},
+ {key:'ai-coordinator',date:'2026.12.22',title:['當眾多AI Agents開始工作，需要一個Coordinator儀表板來管理','How I Use a Coordinator Dashboard to Manage Multiple AI Agents']},
+ {key:'ai-turbulence-taiwan-stocks',date:'2026.12.30',title:['2026年末 AI亂流與台灣股市震盪分析','AI Turbulence and Taiwan’s Stock Market Swings in Late 2026']},
+ {key:'body-as-a-factory',date:'2026.12.31',title:['身體是一座工廠，血液循環是它的公路','The Body Is a Factory, and Circulation Is Its Highway']},
+ {key:'2026-year-in-review',date:'2026.12.31',title:['2026，我和 AI 都走出了對話框','2026: AI and I Both Stepped Out of the Chat Box']}
 ];
 const fields=[
  {icon:'BrainCircuit',name:['人工智慧','AI'],note:['2026 年，我和 Gemini、GPT、Claude 三個夥伴一起做事，題目從族譜、提琴到健康數據都有。我也常站上台講 AI，教人怎麼開始用。','In 2026 I worked with three partners, Gemini, GPT and Claude, on everything from family history to violins and health data. I also give talks that help people start using AI.'],refs:[5,2,1,0]},

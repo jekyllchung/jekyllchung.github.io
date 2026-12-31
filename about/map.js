@@ -51,7 +51,6 @@ function buttons(){
  render()
 }
 function articles(refs){
- refs=refs.filter(i=>inTime(readings[i],cutoff));
  if(!refs.length)return '';
  return '<div class="list">'+refs.map(i=>{let item=readings[i];return '<a class="row" href="https://jekyllchung.github.io/articles/'+item.key+'/?lang='+document.documentElement.lang+'">'+svg('BookOpen')+'<span>'+tr(item.title)+'</span><time>'+item.date+'</time></a>'}).join('')+'</div>'}
 function world(box,values,editable=false){
