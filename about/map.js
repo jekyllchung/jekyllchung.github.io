@@ -69,6 +69,7 @@ function render(){
  $('#prev').ariaLabel=t('上一項','Previous')+' · '+tr(areas[(current+6)%7].title);$('#next').ariaLabel=t('下一項','Next')+' · '+tr(areas[(current+1)%7].title);
  $('#current').textContent=tr(a.title);$('#emblem').innerHTML=svg(a.icon);
  let s='<p class="lead">'+tr(a.lead)+'</p><p>'+tr(a.body)+'</p>';
+ if(a.links)s+='<ul class="links">'+a.links.map(([from,to])=>'<li><span>'+tr(from)+'</span><i aria-hidden="true">→</i><b>'+tr(to)+'</b></li>').join('')+'</ul>';
  if(a.facts)s+='<dl class="facts">'+a.facts.map(([n,label])=>'<div><dt>'+tr(label)+'</dt><dd>'+n+'</dd></div>').join('')+'</dl><p class="helper">'+tr(a.factNote)+'</p>';
  let refs=a.refs||[];
  if(a.id==='mind'){

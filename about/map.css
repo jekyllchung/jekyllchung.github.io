@@ -132,3 +132,14 @@ textarea{resize:vertical;min-height:100px}.actions{justify-content:flex-end;marg
 }
 @media(max-width:800px){.detail{padding:16px 16px 20px}#story .lead{font-size:1.25rem}}
 @media(min-width:1200px) and (max-width:1340px){.tag[aria-pressed=true]{width:180px;padding:8px 13px 10px}.tag[aria-pressed=true] .say{font-size:.92rem;line-height:1.45}.say small{margin-top:3px}}
+
+/* Six connected fields, and the experience-to-phenomenon pairs */
+.network{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 0}
+.network button{width:auto}
+.network:after{content:'';position:absolute;inset:auto 16.66% 57px;border-top:1px dashed #68a4aa}
+.links{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:7px}
+.links li{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;font-size:.93rem;line-height:1.5}
+.links span,.links b{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 11px;height:100%;display:flex;align-items:center}
+.links b{border-color:var(--gold);color:var(--teal);font-weight:600}
+.links i{font-style:normal;color:var(--gold);text-align:center}
+.network button{z-index:1}
